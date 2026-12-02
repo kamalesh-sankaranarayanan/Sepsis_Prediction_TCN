@@ -1,0 +1,68 @@
+{
+  "selection": {
+    "name": "bce",
+    "representation": "clinical_missingness_log_delta_v1",
+    "architecture": "causal_tcn_v1",
+    "n_input": 120,
+    "n_features": 40,
+    "channel_blocks": [
+      "scaled_clinical",
+      "missingness_1_is_missing",
+      "log1p_elapsed_hourly_rows"
+    ],
+    "elapsed_initialization": "leading missing rows: 1,2,3,...; observed: 0",
+    "elapsed_transform": "log1p; no clipping or additional normalization",
+    "model_cfg": {
+      "num_channels": [
+        64,
+        64,
+        64,
+        64
+      ],
+      "kernel_size": 3,
+      "dropout": 0.2
+    },
+    "seed": 42,
+    "loss": "bce",
+    "best_epoch": 6,
+    "epochs_trained": 6,
+    "validation": {
+      "accuracy": 0.9590681452334109,
+      "precision": 0.09474659256318645,
+      "recall": 0.236381644106966,
+      "f1": 0.13527300207821652,
+      "specificity": 0.9689906668298498,
+      "auroc": 0.8033949835520806,
+      "auprc": 0.06954195778774772,
+      "threshold": 0.04094609618186951,
+      "tn": 213770,
+      "fp": 6841,
+      "fn": 2313,
+      "tp": 716,
+      "hours": 223640,
+      "positive_hours": 3029
+    },
+    "training_seconds": 1109.636858499609,
+    "fit_and_validation_seconds": 1220.4502925998531,
+    "parameters": 118401,
+    "checkpoint": "experiments_final\\final_20261130T055449279861Z\\bce_attempt1\\best.pt",
+    "checkpoint_sha256": "1525d16d9ff7bb10dd4a8490bf12d7e1e3baa5b71f81eb15151f5e15102e7b8a"
+  },
+  "test": {
+    "accuracy": 0.9588253552679523,
+    "precision": 0.08612960195625595,
+    "recall": 0.20718954248366014,
+    "f1": 0.12167738220900105,
+    "specificity": 0.969316310659241,
+    "auroc": 0.7956756686536828,
+    "auprc": 0.0669441747985761,
+    "threshold": 0.04094609618186951,
+    "tn": 212510,
+    "fp": 6727,
+    "fn": 2426,
+    "tp": 634,
+    "hours": 222297,
+    "positive_hours": 3060
+  },
+  "test_evaluation_reused": false
+}

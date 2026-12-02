@@ -1,0 +1,95 @@
+{
+  "seed": 42,
+  "epochs": 6,
+  "patience": 2,
+  "threads": 4,
+  "matrix": [
+    {
+      "name": "E0",
+      "representation": "clinical_missingness_v1",
+      "architecture": "causal_tcn_v1"
+    },
+    {
+      "name": "E1",
+      "representation": "clinical_missingness_log_delta_v1",
+      "architecture": "causal_tcn_v1"
+    },
+    {
+      "name": "E2",
+      "representation": "clinical_missingness_log_delta_v1",
+      "architecture": "causal_attention_tcn_v1"
+    }
+  ],
+  "model_cfg": {
+    "num_channels": [
+      64,
+      64,
+      64,
+      64
+    ],
+    "kernel_size": 3,
+    "dropout": 0.2
+  },
+  "max_rows": 72,
+  "batch_size": 64,
+  "optimizer": "Adam",
+  "lr": 0.001,
+  "weight_decay": 0.0001,
+  "grad_clip": 1.0,
+  "loss": "weighted_bce",
+  "scheduler": "ReduceLROnPlateau validation AP, factor=.5, patience=1",
+  "checkpoint_selection": "max validation AP; earliest epoch on ties",
+  "model_selection": "max validation AP, then validation F1, then E0/E1/E2 order",
+  "threshold_selection": "max validation F1; lowest threshold on ties",
+  "test_policy": "evaluate all locked candidates descriptively, never select on test",
+  "limitations": "single matched seed; historical test already examined; fresh external confirmation needed",
+  "device": "cpu",
+  "python": "3.13.5",
+  "versions": {
+    "torch": "2.8.0",
+    "numpy": "2.3.3",
+    "pandas": "2.3.3",
+    "scikit-learn": "1.7.2"
+  },
+  "git_head": "7d6f26a298df8acb6b8a11c3d539552d43d8f0ee",
+  "working_tree": " M src/inference.py\n M src/models.py\n M src/preprocess.py\n M src/sequence_builder.py\n M src/study.py\n?? docs/\n?? experiments_ablations/\n?? src/attention.py\n?? src/representation.py\n?? src/run_ablations.py\n?? tests/test_ablations.py\n?? tests/test_attention.py\n?? tests/test_time_aware.py\n",
+  "source_sha256": {
+    "src\\analyze_dataset.py": "9c59580f58b4a5b178f785354e0339b5ed906e439d1646696e03eff24cab0857",
+    "src\\attention.py": "580ac26d0132c3b45c8d7d07e14865144eeba47136af1a260399a8a861633609",
+    "src\\check_demo.py": "ec547f7dfe67ee2970a9ecd4dd367e2e9bb0da6958b89bc8964fdeaceca917f1",
+    "src\\cohort.py": "6da10f0491465a1107061d521e1abd20694bb10aaeedc09b612ea0c23ef9aafa",
+    "src\\config.py": "a232b89f2c283bde73ea931987a6669ae8eb2ef89b830887bdb65480a29d4f98",
+    "src\\data_inspection.py": "b4fc41d8bd14ff2a4ca63d8fa6d326622235257d1a4397a6617b797a32057c97",
+    "src\\data_quality_audit.py": "fd6696b75a8a5b7560e14477a73dc94de93482196030b3a51cdac154df61d405",
+    "src\\demo.py": "ffed3f5dcfdc8c7e88a7da271a82810558752a41d329804a739951d9f16bfa14",
+    "src\\evaluate.py": "e4cbbe6d337208036712f0a30e955cc16bb1e662e63d4639cad61070a2671d1b",
+    "src\\experiment_protocol_v2.py": "e9781908d56cef82d3aadc1027b5616b4ad79e7cc62d7d81b2e64fc31cb4abf9",
+    "src\\explainability.py": "a5ada5da847ec9b3738e98272830999b1c0a5812042408e4554824607ba70ebd",
+    "src\\inference.py": "fa508f858420fe80f238b0c994fa66caab60d6998b66df434e514290e56a9444",
+    "src\\inspect_data.py": "1b3f2f3acbea23ddc0ab74cfef3dc6b36da93a035000c22e2f1423be27fdf3eb",
+    "src\\make_splits.py": "9162093168fcbd7292ffb294d8c20bba39d840f307676e53059f65ed74b5a19e",
+    "src\\models.py": "e17d9ae0e32143b81eeae741a17ba38f49f4412f427cf2cac4e3ee424e06de59",
+    "src\\preprocess.py": "0d44493532eb5acb74be8b436dd3538239be3e5a400bc7b046e6c2d6299c4bb5",
+    "src\\preprocessing.py": "921e0753a0746857a26cf173dbf124794d10cb9724ecb98f24e284f02dfa4d9c",
+    "src\\repeat_selected_seeds.py": "f35a25e1bc2ee7806717d70cff04deaaf9c1a8fa509a82593b98ef27e17c4111",
+    "src\\representation.py": "df69e934071a5c8234cf876d26d6bb4d62e71cc4a468d6930053723dbe1b79c5",
+    "src\\run_ablations.py": "893fab294aeec06647a596cb2ed49463497754215a3d1fc5fc3242c0d2810e1d",
+    "src\\run_experiments.py": "da481ccfc9c999ba9c6c841d04d42e9580114ce19183632d46e394fc7c2f5694",
+    "src\\run_experiments_v2.py": "69a53fb81f377d05283849f304724da41c74c00f6ae11e71a2b0a673b84aa838",
+    "src\\run_pipeline.py": "16897d9dc99870fa4ffb17dca1e55eeaed29d4ef9f35637ded22b366af94f699",
+    "src\\sequence_builder.py": "d382c876e1b37d5db95bcae615a89181f65af8dc59caf6c9490cd88b81418b3b",
+    "src\\study.py": "0e6a237253a80c32c43d3636a7da82bb253f59ca383bfff70992f8f5eaf236ec",
+    "src\\train_baselines.py": "f64484f3f38e84c04f28e366f11dbf404549586ac2436ac00a522eb345f4d6ef",
+    "src\\train_proposed_tcn.py": "bc28961aa6d5bcd2bba2390eae08f1d11cccd01bb7121dac8666293f6da336b6",
+    "src\\validate_processed.py": "a5729fe39dcf4765fdb484b5280bd61269ebec928e1999cd9e661c8888ba3f1d",
+    "src\\verify_dataset.py": "c6b06fe4f82d7c2e2e9210cd1d3a191484c30bea56cb9ad6f02444e77eccdba5",
+    "src\\visualize_results.py": "6bb8603f5c8372759886846969b8ab383ecd1fddf9b3c6fd29c42c5a3d875eb3",
+    "tests\\test_ablations.py": "3f5017922a48df706e6395449c57f1a656ec45b858bbdee0107a856aac8ca7f1",
+    "tests\\test_attention.py": "7a93f6eb148deab6c30db055864021d7f3bb40c79c893b2f35a7010af19303de",
+    "tests\\test_experiments_v2.py": "f1d09244ebac13020716da933779d6bb87f95d5399fcb5edfd210055643401df",
+    "tests\\test_research_demo.py": "052dc19c62a4cb78dea4e1f1a9738bd537a01983dab2ec4a579e798c60ce83f5",
+    "tests\\test_time_aware.py": "0aa76837b524101b2f9aa550e5c2b3433f7c464a1db08c2b18c136f68eb70491"
+  },
+  "manifest_sha256": "64eca4a130c0d1da3e7cc31d9f23fcacc0aef0b9fca7ec2f939f84977cba9b83",
+  "preprocessing_sha256": "9b9dcdd4f452cc7ea73a82cdb56c3f820530c41bac6e9b19e5c9988b872d3193"
+}

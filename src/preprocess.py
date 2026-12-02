@@ -6,6 +6,7 @@ import numpy as np
 import pandas as pd
 
 from cohort import iter_official_patients
+from representation import elapsed_hours
 
 ROOT = Path(__file__).resolve().parents[1]
 RAW_DIR = ROOT / "data" / "raw"
@@ -146,16 +147,7 @@ def main():
 
             observed = np.isfinite(values)
             T, D = values.shape
-            delta = np.zeros((T, D), dtype=np.float32)
-            last_seen = np.full(D, -1, dtype=np.int64)
-
-            for t in range(T):
-                current = observed[t]
-                delta[t] = np.where(
-                    current, 0,
-                    np.where(last_seen >= 0, t - last_seen, t + 1)
-                )
-                last_seen[current] = t
+            delta = elapsed_hours(observed)
 
             filled = pd.DataFrame(values).ffill().to_numpy()
             filled = np.where(np.isfinite(filled), filled, means)

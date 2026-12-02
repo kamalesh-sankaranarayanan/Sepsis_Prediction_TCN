@@ -1,0 +1,21 @@
+{
+  "train": {
+    "source_patients": 28235,
+    "eligible_patients": 28235,
+    "excluded_patients": 0,
+    "hours": 1039892,
+    "positive_hours": 14275,
+    "positive_patients": 1544,
+    "record_categories": {}
+  },
+  "validation": {
+    "source_patients": 6050,
+    "eligible_patients": 6050,
+    "excluded_patients": 0,
+    "hours": 223640,
+    "positive_hours": 3029,
+    "positive_patients": 327,
+    "record_categories": {}
+  },
+  "pos_weight": 71.84707530647987
+}

@@ -1,0 +1,49 @@
+{
+  "name": "horizon_6h",
+  "representation": "clinical_missingness_log_delta_v1",
+  "architecture": "causal_tcn_v1",
+  "n_input": 120,
+  "n_features": 40,
+  "channel_blocks": [
+    "scaled_clinical",
+    "missingness_1_is_missing",
+    "log1p_elapsed_hourly_rows"
+  ],
+  "elapsed_initialization": "leading missing rows: 1,2,3,...; observed: 0",
+  "elapsed_transform": "log1p; no clipping or additional normalization",
+  "model_cfg": {
+    "num_channels": [
+      64,
+      64,
+      64,
+      64
+    ],
+    "kernel_size": 3,
+    "dropout": 0.2
+  },
+  "seed": 42,
+  "loss": "bce",
+  "best_epoch": 3,
+  "epochs_trained": 5,
+  "validation": {
+    "accuracy": 0.9868251567352043,
+    "precision": 0.12023038156947444,
+    "recall": 0.11843971631205674,
+    "f1": 0.11932833154698107,
+    "specificity": 0.9934191039856965,
+    "auroc": 0.7556713220904823,
+    "auprc": 0.04055609345883881,
+    "threshold": 0.044336315244436264,
+    "tn": 184467,
+    "fp": 1222,
+    "fn": 1243,
+    "tp": 167,
+    "hours": 187099,
+    "positive_hours": 1410
+  },
+  "training_seconds": 183.70396150043234,
+  "fit_and_validation_seconds": 193.12937870016322,
+  "parameters": 118401,
+  "checkpoint": "experiments_final\\final_20261130T055449279861Z\\horizon_6h\\best.pt",
+  "checkpoint_sha256": "244ec7ead3d46362c81f65ebbe9845a4f5eadd33c0eda8762cb3e4dc3b401bc9"
+}

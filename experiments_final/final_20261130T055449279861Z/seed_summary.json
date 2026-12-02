@@ -1,0 +1,31 @@
+{
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "test": {
+    "auroc": {
+      "mean": 0.790424416894549,
+      "std_ddof1": 0.009155457167028102
+    },
+    "auprc": {
+      "mean": 0.06614510545559797,
+      "std_ddof1": 0.0006920214579441169
+    },
+    "precision": {
+      "mean": 0.08896478778786616,
+      "std_ddof1": 0.006832976902681923
+    },
+    "recall": {
+      "mean": 0.22450980392156863,
+      "std_ddof1": 0.03551281793262096
+    },
+    "f1": {
+      "mean": 0.1266396201874813,
+      "std_ddof1": 0.004554322305786343
+    }
+  },
+  "seed_selection": false,
+  "limitation": "seed42 participated in loss selection; conditional descriptive variability, not significance"
+}

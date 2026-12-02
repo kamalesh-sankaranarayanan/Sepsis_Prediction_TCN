@@ -1,0 +1,150 @@
+[
+  {
+    "name": "weighted_bce",
+    "representation": "clinical_missingness_log_delta_v1",
+    "architecture": "causal_tcn_v1",
+    "n_input": 120,
+    "n_features": 40,
+    "channel_blocks": [
+      "scaled_clinical",
+      "missingness_1_is_missing",
+      "log1p_elapsed_hourly_rows"
+    ],
+    "elapsed_initialization": "leading missing rows: 1,2,3,...; observed: 0",
+    "elapsed_transform": "log1p; no clipping or additional normalization",
+    "model_cfg": {
+      "num_channels": [
+        64,
+        64,
+        64,
+        64
+      ],
+      "kernel_size": 3,
+      "dropout": 0.2
+    },
+    "seed": 42,
+    "best_epoch": 6,
+    "epochs_trained": 6,
+    "validation": {
+      "accuracy": 0.9641745662672152,
+      "precision": 0.10155125539740924,
+      "recall": 0.20964014526246286,
+      "f1": 0.13682396035337213,
+      "specificity": 0.9745343613872381,
+      "auroc": 0.8007210567941578,
+      "auprc": 0.06920030113157795,
+      "threshold": 0.7045790553092957,
+      "tn": 214993,
+      "fp": 5618,
+      "fn": 2394,
+      "tp": 635,
+      "hours": 223640,
+      "positive_hours": 3029
+    },
+    "training_seconds": 323.7047768002376,
+    "fit_and_validation_seconds": 342.49980629980564,
+    "parameters": 118401,
+    "checkpoint": "experiments_ablations\\e0_e2_20261127T115540010630Z\\E1\\best.pt",
+    "checkpoint_sha256": "870ad0a0740f378d5cfc9f6266cf37b23b4bf5770a0e026dc00689483cb37bdb",
+    "loss": "weighted_bce",
+    "reused": true
+  },
+  {
+    "name": "bce",
+    "representation": "clinical_missingness_log_delta_v1",
+    "architecture": "causal_tcn_v1",
+    "n_input": 120,
+    "n_features": 40,
+    "channel_blocks": [
+      "scaled_clinical",
+      "missingness_1_is_missing",
+      "log1p_elapsed_hourly_rows"
+    ],
+    "elapsed_initialization": "leading missing rows: 1,2,3,...; observed: 0",
+    "elapsed_transform": "log1p; no clipping or additional normalization",
+    "model_cfg": {
+      "num_channels": [
+        64,
+        64,
+        64,
+        64
+      ],
+      "kernel_size": 3,
+      "dropout": 0.2
+    },
+    "seed": 42,
+    "loss": "bce",
+    "best_epoch": 6,
+    "epochs_trained": 6,
+    "validation": {
+      "accuracy": 0.9590681452334109,
+      "precision": 0.09474659256318645,
+      "recall": 0.236381644106966,
+      "f1": 0.13527300207821652,
+      "specificity": 0.9689906668298498,
+      "auroc": 0.8033949835520806,
+      "auprc": 0.06954195778774772,
+      "threshold": 0.04094609618186951,
+      "tn": 213770,
+      "fp": 6841,
+      "fn": 2313,
+      "tp": 716,
+      "hours": 223640,
+      "positive_hours": 3029
+    },
+    "training_seconds": 1109.636858499609,
+    "fit_and_validation_seconds": 1220.4502925998531,
+    "parameters": 118401,
+    "checkpoint": "experiments_final\\final_20261130T055449279861Z\\bce_attempt1\\best.pt",
+    "checkpoint_sha256": "1525d16d9ff7bb10dd4a8490bf12d7e1e3baa5b71f81eb15151f5e15102e7b8a"
+  },
+  {
+    "name": "focal",
+    "representation": "clinical_missingness_log_delta_v1",
+    "architecture": "causal_tcn_v1",
+    "n_input": 120,
+    "n_features": 40,
+    "channel_blocks": [
+      "scaled_clinical",
+      "missingness_1_is_missing",
+      "log1p_elapsed_hourly_rows"
+    ],
+    "elapsed_initialization": "leading missing rows: 1,2,3,...; observed: 0",
+    "elapsed_transform": "log1p; no clipping or additional normalization",
+    "model_cfg": {
+      "num_channels": [
+        64,
+        64,
+        64,
+        64
+      ],
+      "kernel_size": 3,
+      "dropout": 0.2
+    },
+    "seed": 42,
+    "loss": "focal",
+    "best_epoch": 6,
+    "epochs_trained": 6,
+    "validation": {
+      "accuracy": 0.9593498479699517,
+      "precision": 0.0959744068248467,
+      "recall": 0.237702211951139,
+      "f1": 0.1367391510777704,
+      "specificity": 0.9692581058968048,
+      "auroc": 0.7967923523432032,
+      "auprc": 0.06442160029725118,
+      "threshold": 0.30407509207725525,
+      "tn": 213829,
+      "fp": 6782,
+      "fn": 2309,
+      "tp": 720,
+      "hours": 223640,
+      "positive_hours": 3029
+    },
+    "training_seconds": 583.1807976993732,
+    "fit_and_validation_seconds": 152.48069699993357,
+    "parameters": 118401,
+    "checkpoint": "experiments_final\\final_20261130T055449279861Z\\focal\\best.pt",
+    "checkpoint_sha256": "2bfe2da89d80ba0b9c086fe752112588d6a0d1774637c7b7500fae9c6c65097a"
+  }
+]

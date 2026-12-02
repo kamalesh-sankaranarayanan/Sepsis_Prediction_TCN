@@ -11,8 +11,9 @@ import numpy as np
 import pandas as pd
 import torch
 
-from .models import TCN
+from .models import TCN, AttentionTCN, TCN_ARCHITECTURE, ATTENTION_ARCHITECTURE
 from .study import ROOT, MAX_ROWS, MODEL_CFG, sha256
+from .representation import MISSINGNESS, TIME_AWARE, elapsed_hours, input_metadata, model_inputs
 
 MAX_UPLOAD_BYTES = 2 * 1024 * 1024
 
@@ -41,7 +42,9 @@ def read_statistics(root: Path = ROOT):
     return names, means, scales
 
 
-def prepare_patient(content: bytes, root: Path = ROOT) -> PreparedPatient:
+def prepare_patient(content: bytes, root: Path = ROOT, *,
+                    representation: str = MISSINGNESS) -> PreparedPatient:
+    input_metadata(representation)
     if not content or len(content) > MAX_UPLOAD_BYTES:
         raise ValueError("Upload a nonempty CSV or PSV file smaller than 2 MiB.")
     try:
@@ -99,7 +102,9 @@ def prepare_patient(content: bytes, root: Path = ROOT) -> PreparedPatient:
         scaled = ((filled-means)/scales).astype(np.float32)
     if not np.isfinite(scaled).all():
         raise ValueError("Values exceed the supported numerical range.")
-    inputs = np.concatenate([scaled, (~observed).astype(np.float32)], axis=1)
+    stored = np.concatenate([scaled, observed.astype(np.float32),
+                             np.log1p(elapsed_hours(observed))], axis=1)
+    inputs = model_inputs(stored, representation)
     return PreparedPatient(inputs, hours[:MAX_ROWS].copy(), observed.mean(axis=1), labels,
                            total_rows, invalid, int((~observed).sum()))
 
@@ -129,7 +134,11 @@ def available_models(root: Path = ROOT):
                          "preprocessing_sha256": selection["preprocessing_sha256"],
                          "kind": "New validation-selected experiment"})
         break
-    return specs
+    from .completion_catalog import extension_models
+    extensions = extension_models(root)
+    for extension in extensions:
+        extension.setdefault("preservation_index", root/"experiments"/specs[0]["id"]/"original_artifact_hashes.json")
+    return extensions + specs
 
 
 def load_model(spec, root: Path = ROOT):
@@ -140,7 +149,22 @@ def load_model(spec, root: Path = ROOT):
         raise ValueError("Checkpoint integrity check failed.")
     if spec.get("preprocessing_sha256") and sha256(root/"data/processed/preprocessing_config.json") != spec["preprocessing_sha256"]:
         raise ValueError("Preprocessing does not match the selected experiment.")
-    model = TCN(80, **spec["model_cfg"])
+    representation = spec.get("representation", MISSINGNESS)
+    metadata = input_metadata(representation)
+    if spec.get("n_input", metadata["n_input"]) != metadata["n_input"]:
+        raise ValueError("Checkpoint input width disagrees with its representation")
+    if representation == TIME_AWARE and not all(
+            spec.get(key) for key in ("checkpoint_sha256", "preprocessing_sha256")):
+        raise ValueError("Time-aware checkpoints require checkpoint and preprocessing hashes")
+    architecture = spec.get("architecture", TCN_ARCHITECTURE)
+    if architecture not in {TCN_ARCHITECTURE, ATTENTION_ARCHITECTURE}:
+        raise ValueError("Unknown checkpoint architecture")
+    if architecture == ATTENTION_ARCHITECTURE:
+        if representation != TIME_AWARE:
+            raise ValueError("The attention experiment requires time-aware inputs")
+        model = AttentionTCN(metadata["n_input"], **spec["model_cfg"])
+    else:
+        model = TCN(metadata["n_input"], **spec["model_cfg"])
     model.load_state_dict(torch.load(checkpoint, map_location="cpu", weights_only=True))
     model.eval()
     return model

@@ -30,10 +30,11 @@ def main(argv=None):
                   "ui": "app.py", "packages_installed": False, "artifacts_written": False}
         sample = ROOT/"data/raw/training/training_setA/p000005.psv"
         if sample.is_file():
-            output = score_patient(model, prepare_patient(sample.read_bytes()), spec["threshold"])
+            from .representation import MISSINGNESS
+            output = score_patient(model, prepare_patient(sample.read_bytes(), representation=spec.get("representation", MISSINGNESS)), spec["threshold"])
             result["real_patient_inference_hours"] = len(output)
         if args.verify_originals:
-            index = ROOT/"experiments"/spec["id"]/"original_artifact_hashes.json"
+            index = spec.get("preservation_index", ROOT/"experiments"/spec["id"]/"original_artifact_hashes.json")
             if not index.is_file():
                 raise ValueError("No preservation hash index exists for the selected model")
             hashes = json.loads(index.read_text())

@@ -13,6 +13,11 @@ from sklearn.metrics import (accuracy_score, average_precision_score, confusion_
                              recall_score, roc_auc_score)
 from torch.utils.data import Dataset
 
+if __package__:
+    from .representation import MISSINGNESS, input_metadata, model_inputs
+else:
+    from representation import MISSINGNESS, input_metadata, model_inputs
+
 ROOT = Path(__file__).resolve().parents[1]
 MAX_ROWS = 72
 MODEL_CFG = {"num_channels": [64, 64, 64, 64], "kernel_size": 3, "dropout": 0.2}
@@ -44,9 +49,11 @@ def split_paths(split: str, root: Path = ROOT) -> list[Path]:
 
 class CachedPatients(Dataset):
     """Load one split once; truncate before counting class weights."""
-    def __init__(self, split: str, root: Path = ROOT):
+    def __init__(self, split: str, root: Path = ROOT, *, representation: str = MISSINGNESS):
         cfg = json.loads((root / "data/processed/preprocessing_config.json").read_text())
         self.d = len(cfg["feature_names"])
+        self.input_metadata = input_metadata(representation, self.d)
+        self.n_input = self.input_metadata["n_input"]
         self.items = []
         self.ids = []
         for path in split_paths(split, root):
@@ -55,7 +62,7 @@ class CachedPatients(Dataset):
                 y = z["y"][:MAX_ROWS].astype(np.float32)
             if x.shape != (len(y), 3*self.d) or not len(y) or not np.isfinite(x).all() or not np.isin(y, [0, 1]).all():
                 raise ValueError(f"Invalid processed patient: {path.stem}")
-            features = np.concatenate([x[:, :self.d], 1-x[:, self.d:2*self.d]], axis=1)
+            features = model_inputs(x, representation, self.d)
             self.items.append((torch.from_numpy(features), torch.from_numpy(y)))
             self.ids.append(path.stem)
         self.positives = sum(int(y.sum()) for _, y in self.items)
@@ -114,6 +121,6 @@ def predict(model, loader):
     model.eval()
     truths, probabilities = [], []
     for x, y, mask in loader:
-        probabilities.append(torch.sigmoid(model(x))[mask].numpy())
+        probabilities.append(torch.sigmoid(model(x, lengths=mask.sum(dim=1)))[mask].numpy())
         truths.append(y[mask].numpy())
     return np.concatenate(truths), np.concatenate(probabilities)

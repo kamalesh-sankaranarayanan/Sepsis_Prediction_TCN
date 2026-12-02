@@ -1,0 +1,49 @@
+{
+  "name": "seed_44",
+  "representation": "clinical_missingness_log_delta_v1",
+  "architecture": "causal_tcn_v1",
+  "n_input": 120,
+  "n_features": 40,
+  "channel_blocks": [
+    "scaled_clinical",
+    "missingness_1_is_missing",
+    "log1p_elapsed_hourly_rows"
+  ],
+  "elapsed_initialization": "leading missing rows: 1,2,3,...; observed: 0",
+  "elapsed_transform": "log1p; no clipping or additional normalization",
+  "model_cfg": {
+    "num_channels": [
+      64,
+      64,
+      64,
+      64
+    ],
+    "kernel_size": 3,
+    "dropout": 0.2
+  },
+  "seed": 44,
+  "loss": "bce",
+  "best_epoch": 5,
+  "epochs_trained": 6,
+  "validation": {
+    "accuracy": 0.9611071364693257,
+    "precision": 0.09582204477399116,
+    "recall": 0.22185539782106306,
+    "f1": 0.13383788090021909,
+    "specificity": 0.9712570996006545,
+    "auroc": 0.79159292136643,
+    "auprc": 0.06578821138596133,
+    "threshold": 0.03814269229769707,
+    "tn": 214270,
+    "fp": 6341,
+    "fn": 2357,
+    "tp": 672,
+    "hours": 223640,
+    "positive_hours": 3029
+  },
+  "training_seconds": 231.39216169994324,
+  "fit_and_validation_seconds": 243.7661766000092,
+  "parameters": 118401,
+  "checkpoint": "experiments_final\\final_20261130T055449279861Z\\seed_44\\best.pt",
+  "checkpoint_sha256": "ebac598c2499f2caa36df479679b853dc8fea9636571da7f77619e957a6dd8f3"
+}

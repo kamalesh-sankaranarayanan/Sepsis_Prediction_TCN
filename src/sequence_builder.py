@@ -44,6 +44,8 @@ from config import (
 
 D = N_FEATURES   # 40 features
 
+from representation import TIME_AWARE, input_metadata, model_inputs
+
 
 # ---------------------------------------------------------------------------
 # Helpers
@@ -152,7 +154,8 @@ class SepsisDatasetMiss(Dataset):
 
 class SepsisDatasetDelta(Dataset):
     """
-    Full-feature dataset: clinical + obs mask + log-delta time.
+    Legacy stored convention: clinical + obs mask + log-delta time.
+    Use SepsisDatasetTimeAware for the versioned 1=missing model contract.
     Shape per patient: (T, 3D).
     """
 
@@ -179,6 +182,19 @@ class SepsisDatasetDelta(Dataset):
             torch.from_numpy(y),
             T,
         )
+
+
+class SepsisDatasetTimeAware(SepsisDatasetDelta):
+    """120 inputs: clinical, 1=missing indicators, log1p elapsed hourly rows."""
+
+    def __init__(self, split, max_seq_len=None):
+        super().__init__(split, max_seq_len)
+        self.input_metadata = input_metadata(TIME_AWARE, D)
+
+    def __getitem__(self, idx):
+        stored, labels, length = super().__getitem__(idx)
+        inputs = model_inputs(stored.numpy(), TIME_AWARE, D)
+        return torch.from_numpy(inputs), labels, length
 
 
 # ---------------------------------------------------------------------------

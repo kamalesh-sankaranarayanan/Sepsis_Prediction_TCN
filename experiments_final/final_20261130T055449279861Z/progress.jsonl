@@ -1,0 +1,17 @@
+{"utc": "2026-11-30T05:54:50.471269+00:00", "stage": "audit", "message": "OUTPUT C:\\Users\\sanka\\OneDrive\\Desktop\\SepsisPrediction\\experiments_final\\final_20261130T055449279861Z; reuse E0/E1/E2; CPU-only installation verified"}
+{"utc": "2026-11-30T05:58:12.475817+00:00", "stage": "losses", "message": "Training only new E1/bce, seed 42"}
+{"utc": "2026-12-01T15:48:19.153322+00:00", "stage": "audit", "message": "OUTPUT C:\\Users\\sanka\\OneDrive\\Desktop\\SepsisPrediction\\experiments_final\\final_20261130T055449279861Z; reuse E0/E1/E2; CPU-only installation verified"}
+{"utc": "2026-12-01T15:53:17.985871+00:00", "stage": "losses", "message": "Training only new E1/bce, seed 42"}
+{"utc": "2026-12-01T15:53:17.998116+00:00", "stage": "recovery", "message": "Preserving incomplete bce; restart bce_attempt1"}
+{"utc": "2026-12-01T16:13:45.118842+00:00", "stage": "losses", "message": "Training only new E1/focal, seed 42"}
+{"utc": "2026-12-02T04:51:46.955073+00:00", "stage": "audit", "message": "OUTPUT C:\\Users\\sanka\\OneDrive\\Desktop\\SepsisPrediction\\experiments_final\\final_20261130T055449279861Z; reuse E0/E1/E2; CPU-only installation verified"}
+{"utc": "2026-12-02T04:57:29.182582+00:00", "stage": "losses", "message": "Training only new E1/bce, seed 42"}
+{"utc": "2026-12-02T04:57:29.332322+00:00", "stage": "reuse", "message": "Completed bce: bce_attempt1"}
+{"utc": "2026-12-02T04:57:29.336808+00:00", "stage": "losses", "message": "Training only new E1/focal, seed 42"}
+{"utc": "2026-12-02T05:00:14.048734+00:00", "stage": "losses", "message": "LOCKED bce on validation; loading test only now"}
+{"utc": "2026-12-02T05:00:35.887929+00:00", "stage": "explain", "message": "Grouped feature permutations; train-donor patient explanations; E2 attention"}
+{"utc": "2026-12-02T05:00:45.940806+00:00", "stage": "horizons", "message": "Constructing separate 6-hour first-label target"}
+{"utc": "2026-12-02T05:04:02.588031+00:00", "stage": "horizons", "message": "Constructing separate 12-hour first-label target"}
+{"utc": "2026-12-02T05:07:19.616128+00:00", "stage": "seeds", "message": "Independent selected-loss seed 43; no seed selection"}
+{"utc": "2026-12-02T05:11:35.048306+00:00", "stage": "seeds", "message": "Independent selected-loss seed 44; no seed selection"}
+{"utc": "2026-12-02T05:15:42.454434+00:00", "stage": "complete", "message": "Experiments finished; UI/report integration remains"}

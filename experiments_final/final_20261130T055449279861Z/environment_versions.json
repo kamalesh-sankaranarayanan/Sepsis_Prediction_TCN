@@ -1,0 +1,13 @@
+{
+  "python": "3.13.5",
+  "packages": {
+    "torch": "2.8.0",
+    "numpy": "2.3.3",
+    "pandas": "2.3.3",
+    "scikit-learn": "1.7.2",
+    "streamlit": "1.51.0",
+    "matplotlib": "3.10.8",
+    "pytest": "9.1.1"
+  },
+  "device": "CPU-only torch build"
+}

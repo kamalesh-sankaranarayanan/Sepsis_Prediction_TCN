@@ -19,6 +19,14 @@ import torch
 import torch.nn as nn
 import torch.nn.functional as F
 
+if __package__:
+    from .attention import CausalTemporalAttention
+else:
+    from attention import CausalTemporalAttention
+
+TCN_ARCHITECTURE = "causal_tcn_v1"
+ATTENTION_ARCHITECTURE = "causal_attention_tcn_v1"
+
 
 # ---------------------------------------------------------------------------
 # TCN building blocks
@@ -162,6 +170,46 @@ class TCN(nn.Module):
         return logits
 
 
+class AttentionTCN(TCN):
+    """TCN states -> causal attention -> residual LayerNorm -> hourly logits.
+
+    Pass lengths or a boolean right-padding valid_mask when batching. With
+    neither supplied, every row is treated as real (single-patient inference).
+    Padded logits are zero placeholders and must be excluded from loss/metrics.
+    """
+
+    def __init__(self, n_input, num_channels, kernel_size=3, dropout=0.2):
+        super().__init__(n_input, num_channels, kernel_size, dropout)
+        self.attention = CausalTemporalAttention(num_channels[-1])
+        self.attention_norm = nn.LayerNorm(num_channels[-1])
+
+    def forward(self, x, lengths=None, *, valid_mask=None, return_attention=False):
+        if x.ndim != 3 or x.shape[1] == 0:
+            raise ValueError("Expected nonempty (B,T,C) inputs")
+        if lengths is not None and valid_mask is not None:
+            raise ValueError("Supply lengths or valid_mask, not both")
+        positions = torch.arange(x.shape[1], device=x.device)[None]
+        if lengths is not None:
+            lengths = lengths.to(x.device)
+            if (lengths.shape != (x.shape[0],) or lengths.dtype not in (torch.int32, torch.int64)
+                    or (lengths < 0).any() or (lengths > x.shape[1]).any()):
+                raise ValueError("lengths must be integer (B,) within [0,T]")
+            valid_mask = positions < lengths[:, None]
+        if valid_mask is None:
+            valid_mask = torch.ones(x.shape[:2], dtype=torch.bool, device=x.device)
+        if valid_mask.shape != x.shape[:2] or valid_mask.dtype != torch.bool:
+            raise ValueError("valid_mask must be boolean (B,T)")
+        valid_mask = valid_mask.to(x.device)
+        if not torch.equal(valid_mask, positions < valid_mask.sum(dim=1)[:, None]):
+            raise ValueError("valid_mask must describe right-padded sequences")
+        clean = x.masked_fill(~valid_mask[..., None], 0)
+        hidden = self.network(clean.transpose(1, 2)).transpose(1, 2)
+        context, weights = self.attention(hidden, valid_mask)
+        combined = self.attention_norm(hidden + context)
+        logits = self.classifier(combined).squeeze(-1).masked_fill(~valid_mask, 0)
+        return (logits, weights) if return_attention else logits
+
+
 # ---------------------------------------------------------------------------
 # LSTM
 # ---------------------------------------------------------------------------
@@ -260,6 +308,8 @@ def build_model(
     cfg        : hyper-parameter dict (from config.py TCN_CFG or RNN_CFG)
     """
     name = model_name.lower()
+    if name in ("tcn_attention", ATTENTION_ARCHITECTURE):
+        return AttentionTCN(n_input=n_input, **cfg)
     if name in ("tcn", "tcn_miss", "tcn_baseline", "tcn_proposed"):
         return TCN(
             n_input      = n_input,

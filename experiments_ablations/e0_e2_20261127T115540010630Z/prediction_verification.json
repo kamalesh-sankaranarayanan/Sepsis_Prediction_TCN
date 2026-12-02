@@ -1,0 +1,13 @@
+{
+  "saved_predictions_verified": [
+    "E0",
+    "E1",
+    "E2",
+    "frozen_incumbent"
+  ],
+  "test_patients": 6051,
+  "test_hours": 222297,
+  "e0_incumbent_predictions_identical": true,
+  "selection_lock_hash_verified": true,
+  "scope": "Saved-prediction metric/ID/length verification; not a new raw correspondence audit"
+}

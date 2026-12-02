@@ -1,0 +1,3 @@
+horizon_hours,event_patients_with_exact_landmark,sensitivity_at_exact_h_before_first_label,event_sensitivity_within_available_warning_window,detected_event_patients,median_first_alert_lead_hours_before_label,definition
+6,239,0.06276150627615062,0.1087866108786611,26,6.0,Event patients with recorded row at event-h inside first72 inputs; available window may be capped at72. Not clinical-onset timing.
+12,195,0.13333333333333333,0.23076923076923078,45,12.0,Event patients with recorded row at event-h inside first72 inputs; available window may be capped at72. Not clinical-onset timing.

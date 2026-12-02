@@ -1,0 +1,223 @@
+[
+  {
+    "horizon_hours": 6,
+    "cohort": {
+      "train": {
+        "source_patients": 28235,
+        "eligible_patients": 27937,
+        "excluded_patients": 298,
+        "hours": 869276,
+        "positive_hours": 6974,
+        "positive_patients": 1283,
+        "record_categories": {
+          "no_event_with_followup": 26183,
+          "observed_transition": 1754,
+          "left_censored": 298
+        }
+      },
+      "validation": {
+        "source_patients": 6050,
+        "eligible_patients": 5985,
+        "excluded_patients": 65,
+        "hours": 187099,
+        "positive_hours": 1410,
+        "positive_patients": 272,
+        "record_categories": {
+          "no_event_with_followup": 5610,
+          "observed_transition": 375,
+          "left_censored": 65
+        }
+      },
+      "test": {
+        "source_patients": 6051,
+        "eligible_patients": 5988,
+        "excluded_patients": 63,
+        "hours": 185693,
+        "positive_hours": 1506,
+        "positive_patients": 274,
+        "record_categories": {
+          "no_event_with_followup": 5611,
+          "observed_transition": 377,
+          "left_censored": 63
+        }
+      }
+    },
+    "test": {
+      "accuracy": 0.9856483550806977,
+      "precision": 0.07669831994156319,
+      "recall": 0.0697211155378486,
+      "f1": 0.07304347826086957,
+      "specificity": 0.9931374092634117,
+      "auroc": 0.7514983382952705,
+      "auprc": 0.03573888837991819,
+      "threshold": 0.044336315244436264,
+      "tn": 182923,
+      "fp": 1264,
+      "fn": 1401,
+      "tp": 105,
+      "hours": 185693,
+      "positive_hours": 1506
+    },
+    "selection": {
+      "name": "horizon_6h",
+      "representation": "clinical_missingness_log_delta_v1",
+      "architecture": "causal_tcn_v1",
+      "n_input": 120,
+      "n_features": 40,
+      "channel_blocks": [
+        "scaled_clinical",
+        "missingness_1_is_missing",
+        "log1p_elapsed_hourly_rows"
+      ],
+      "elapsed_initialization": "leading missing rows: 1,2,3,...; observed: 0",
+      "elapsed_transform": "log1p; no clipping or additional normalization",
+      "model_cfg": {
+        "num_channels": [
+          64,
+          64,
+          64,
+          64
+        ],
+        "kernel_size": 3,
+        "dropout": 0.2
+      },
+      "seed": 42,
+      "loss": "bce",
+      "best_epoch": 3,
+      "epochs_trained": 5,
+      "validation": {
+        "accuracy": 0.9868251567352043,
+        "precision": 0.12023038156947444,
+        "recall": 0.11843971631205674,
+        "f1": 0.11932833154698107,
+        "specificity": 0.9934191039856965,
+        "auroc": 0.7556713220904823,
+        "auprc": 0.04055609345883881,
+        "threshold": 0.044336315244436264,
+        "tn": 184467,
+        "fp": 1222,
+        "fn": 1243,
+        "tp": 167,
+        "hours": 187099,
+        "positive_hours": 1410
+      },
+      "training_seconds": 183.70396150043234,
+      "fit_and_validation_seconds": 193.12937870016322,
+      "parameters": 118401,
+      "checkpoint": "experiments_final\\final_20261130T055449279861Z\\horizon_6h\\best.pt",
+      "checkpoint_sha256": "244ec7ead3d46362c81f65ebbe9845a4f5eadd33c0eda8762cb3e4dc3b401bc9"
+    }
+  },
+  {
+    "horizon_hours": 12,
+    "cohort": {
+      "train": {
+        "source_patients": 28235,
+        "eligible_patients": 27443,
+        "excluded_patients": 792,
+        "hours": 713633,
+        "positive_hours": 12878,
+        "positive_patients": 1326,
+        "record_categories": {
+          "no_event_with_followup": 25689,
+          "observed_transition": 1754,
+          "insufficient_followup": 494,
+          "left_censored": 298
+        }
+      },
+      "validation": {
+        "source_patients": 6050,
+        "eligible_patients": 5873,
+        "excluded_patients": 177,
+        "hours": 153753,
+        "positive_hours": 2619,
+        "positive_patients": 283,
+        "record_categories": {
+          "no_event_with_followup": 5498,
+          "observed_transition": 375,
+          "left_censored": 65,
+          "insufficient_followup": 112
+        }
+      },
+      "test": {
+        "source_patients": 6051,
+        "eligible_patients": 5874,
+        "excluded_patients": 177,
+        "hours": 152319,
+        "positive_hours": 2783,
+        "positive_patients": 280,
+        "record_categories": {
+          "no_event_with_followup": 5497,
+          "insufficient_followup": 114,
+          "observed_transition": 377,
+          "left_censored": 63
+        }
+      }
+    },
+    "test": {
+      "accuracy": 0.9719995535684977,
+      "precision": 0.16164383561643836,
+      "recall": 0.127200862378728,
+      "f1": 0.1423687914739594,
+      "specificity": 0.9877220201155574,
+      "auroc": 0.75253436256508,
+      "auprc": 0.07837743690677815,
+      "threshold": 0.1732499748468399,
+      "tn": 147700,
+      "fp": 1836,
+      "fn": 2429,
+      "tp": 354,
+      "hours": 152319,
+      "positive_hours": 2783
+    },
+    "selection": {
+      "name": "horizon_12h",
+      "representation": "clinical_missingness_log_delta_v1",
+      "architecture": "causal_tcn_v1",
+      "n_input": 120,
+      "n_features": 40,
+      "channel_blocks": [
+        "scaled_clinical",
+        "missingness_1_is_missing",
+        "log1p_elapsed_hourly_rows"
+      ],
+      "elapsed_initialization": "leading missing rows: 1,2,3,...; observed: 0",
+      "elapsed_transform": "log1p; no clipping or additional normalization",
+      "model_cfg": {
+        "num_channels": [
+          64,
+          64,
+          64,
+          64
+        ],
+        "kernel_size": 3,
+        "dropout": 0.2
+      },
+      "seed": 42,
+      "loss": "bce",
+      "best_epoch": 3,
+      "epochs_trained": 5,
+      "validation": {
+        "accuracy": 0.9741923734821435,
+        "precision": 0.19576003608479928,
+        "recall": 0.16571210385643376,
+        "f1": 0.1794871794871795,
+        "specificity": 0.9882025222650098,
+        "auroc": 0.76060151223405,
+        "auprc": 0.10327938163488998,
+        "threshold": 0.1732499748468399,
+        "tn": 149351,
+        "fp": 1783,
+        "fn": 2185,
+        "tp": 434,
+        "hours": 153753,
+        "positive_hours": 2619
+      },
+      "training_seconds": 184.25840980000794,
+      "fit_and_validation_seconds": 193.42254499997944,
+      "parameters": 118401,
+      "checkpoint": "experiments_final\\final_20261130T055449279861Z\\horizon_12h\\best.pt",
+      "checkpoint_sha256": "9b59ebd7fba9ed3e3f868eef01e6e32fd09b236a75df6f26cbf654092adcf1b3"
+    }
+  }
+]

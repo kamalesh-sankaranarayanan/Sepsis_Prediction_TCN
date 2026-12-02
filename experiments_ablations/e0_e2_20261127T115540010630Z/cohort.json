@@ -1,0 +1,8 @@
+{
+  "train_patients": 28235,
+  "validation_patients": 6050,
+  "train_hours": 1039892,
+  "train_positive_hours": 14275,
+  "pos_weight": 71.84707530647987,
+  "validation_hours": 223640
+}

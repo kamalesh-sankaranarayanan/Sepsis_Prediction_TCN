@@ -1,0 +1,14 @@
+{
+  "started_utc": "2026-11-30T05:19:27.091127+00:00",
+  "reason": "Original process absent; partial fit has no optimizer/RNG resume state",
+  "reuse": [
+    "E0",
+    "E1"
+  ],
+  "restart_from_original_seed": [
+    "E2"
+  ],
+  "original_status": {
+    "status": "running"
+  }
+}

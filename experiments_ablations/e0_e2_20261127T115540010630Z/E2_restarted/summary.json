@@ -1,0 +1,48 @@
+{
+  "name": "E2",
+  "representation": "clinical_missingness_log_delta_v1",
+  "architecture": "causal_attention_tcn_v1",
+  "n_input": 120,
+  "n_features": 40,
+  "channel_blocks": [
+    "scaled_clinical",
+    "missingness_1_is_missing",
+    "log1p_elapsed_hourly_rows"
+  ],
+  "elapsed_initialization": "leading missing rows: 1,2,3,...; observed: 0",
+  "elapsed_transform": "log1p; no clipping or additional normalization",
+  "model_cfg": {
+    "num_channels": [
+      64,
+      64,
+      64,
+      64
+    ],
+    "kernel_size": 3,
+    "dropout": 0.2
+  },
+  "seed": 42,
+  "best_epoch": 5,
+  "epochs_trained": 6,
+  "validation": {
+    "accuracy": 0.9534296190305849,
+    "precision": 0.08893588601959038,
+    "recall": 0.2637834268735556,
+    "f1": 0.13302255889453093,
+    "specificity": 0.9628984955419267,
+    "auroc": 0.7795928138107641,
+    "auprc": 0.0687522626303877,
+    "threshold": 0.8394854664802551,
+    "tn": 212426,
+    "fp": 8185,
+    "fn": 2230,
+    "tp": 799,
+    "hours": 223640,
+    "positive_hours": 3029
+  },
+  "training_seconds": 200.37370360083878,
+  "fit_and_validation_seconds": 211.05153100006282,
+  "parameters": 134913,
+  "checkpoint": "E2_restarted/best.pt",
+  "checkpoint_sha256": "89e46c1555c970a205ed094cb84ce074e5f2c43677ec379273dadf7071f74a88"
+}

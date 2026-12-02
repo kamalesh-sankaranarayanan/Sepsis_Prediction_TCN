@@ -1,0 +1,131 @@
+{
+  "selected_by_validation": "E1",
+  "results": [
+    {
+      "name": "E0",
+      "test": {
+        "accuracy": 0.9678088323279217,
+        "precision": 0.09843137254901961,
+        "recall": 0.16405228758169935,
+        "f1": 0.1230392156862745,
+        "specificity": 0.9790272627339364,
+        "auroc": 0.7823484365458683,
+        "auprc": 0.06328613397302661,
+        "threshold": 0.7500504851341248,
+        "tn": 214639,
+        "fp": 4598,
+        "fn": 2558,
+        "tp": 502,
+        "hours": 222297,
+        "positive_hours": 3060
+      },
+      "inference": {
+        "median_batch_seconds": 0.008335350081324577,
+        "p95_batch_seconds": 0.009558024886064232,
+        "batch_patients": 64,
+        "padded_rows": 72,
+        "valid_hours": 2541,
+        "warmups": 3,
+        "repeats": 20,
+        "scope": "CPU forward only; fixed first validation batch"
+      },
+      "test_prediction_seconds": 1.0310145998373628,
+      "training_seconds": 1624.5761046991684
+    },
+    {
+      "name": "E1",
+      "test": {
+        "accuracy": 0.9658789817226503,
+        "precision": 0.10160239478781476,
+        "recall": 0.18856209150326797,
+        "f1": 0.13205172216500743,
+        "specificity": 0.9767283807021625,
+        "auroc": 0.7892150482924127,
+        "auprc": 0.06924183853512553,
+        "threshold": 0.7045790553092957,
+        "tn": 214135,
+        "fp": 5102,
+        "fn": 2483,
+        "tp": 577,
+        "hours": 222297,
+        "positive_hours": 3060
+      },
+      "inference": {
+        "median_batch_seconds": 0.00904469983652234,
+        "p95_batch_seconds": 0.01502306999173016,
+        "batch_patients": 64,
+        "padded_rows": 72,
+        "valid_hours": 2541,
+        "warmups": 3,
+        "repeats": 20,
+        "scope": "CPU forward only; fixed first validation batch"
+      },
+      "test_prediction_seconds": 0.989977499935776,
+      "training_seconds": 323.7047768002376
+    },
+    {
+      "name": "E2",
+      "test": {
+        "accuracy": 0.9558113694741719,
+        "precision": 0.08605704492593953,
+        "recall": 0.22973856209150326,
+        "f1": 0.12521150592216582,
+        "specificity": 0.9659455292674138,
+        "auroc": 0.7758942772439448,
+        "auprc": 0.06640882422247578,
+        "threshold": 0.8394854664802551,
+        "tn": 211771,
+        "fp": 7466,
+        "fn": 2357,
+        "tp": 703,
+        "hours": 222297,
+        "positive_hours": 3060
+      },
+      "inference": {
+        "median_batch_seconds": 0.01458479999564588,
+        "p95_batch_seconds": 0.01856479975394905,
+        "batch_patients": 64,
+        "padded_rows": 72,
+        "valid_hours": 2541,
+        "warmups": 3,
+        "repeats": 20,
+        "scope": "CPU forward only; fixed first validation batch"
+      },
+      "test_prediction_seconds": 1.2236091000959277,
+      "training_seconds": 200.37370360083878
+    },
+    {
+      "name": "frozen_incumbent",
+      "test": {
+        "accuracy": 0.9678088323279217,
+        "precision": 0.09843137254901961,
+        "recall": 0.16405228758169935,
+        "f1": 0.1230392156862745,
+        "specificity": 0.9790272627339364,
+        "auroc": 0.7823484365458683,
+        "auprc": 0.06328613397302661,
+        "threshold": 0.7500504851341248,
+        "tn": 214639,
+        "fp": 4598,
+        "fn": 2558,
+        "tp": 502,
+        "hours": 222297,
+        "positive_hours": 3060
+      },
+      "inference": {
+        "median_batch_seconds": 0.008391850162297487,
+        "p95_batch_seconds": 0.009095335123129189,
+        "batch_patients": 64,
+        "padded_rows": 72,
+        "valid_hours": 2541,
+        "warmups": 3,
+        "repeats": 20,
+        "scope": "CPU forward only; fixed first validation batch"
+      },
+      "test_prediction_seconds": 0.9752173000015318,
+      "training_seconds": 0.0
+    }
+  ],
+  "test_used_for_selection": false,
+  "historical_test_previously_examined": true
+}

@@ -6,6 +6,9 @@ import streamlit as st
 import torch
 
 from src.inference import available_models, load_model, prepare_patient, score_patient
+from src.representation import MISSINGNESS, TIME_AWARE
+from src.models import TCN_ARCHITECTURE
+from src.demo_explanations import render_explanations
 
 st.set_page_config(page_title="Sepsis | Research Explorer", page_icon="◌", layout="wide")
 torch.set_num_threads(4)
@@ -49,20 +52,22 @@ button:focus-visible,a:focus-visible{outline:3px solid #087e8b!important;outline
 </style>""", unsafe_allow_html=True)
 st.markdown('<div class="eyebrow">CLINICAL TIME SERIES · RESEARCH PROTOTYPE</div>', unsafe_allow_html=True)
 st.title("Sepsis research explorer")
-st.caption("A missingness-aware TCN study · First 72 available hourly rows · Local inference")
+st.caption("Time-aware TCN research · First 72 available hourly rows · Local inference")
 st.markdown('''<div class="hero"><span class="badge">FINAL YEAR PROJECT · RESEARCH DASHBOARD</span>
 <div class="hero-title">Explore the signal. Understand the uncertainty.</div>
 <p>Follow a patient’s hourly model scores and see how missing measurements are represented in a causal temporal convolutional network.</p>
 <div class="hero-facts"><span><b>40,336</b>Patients in the study</span><span><b>72 rows</b>Maximum patient window</span>
-<span><b>40 + 40</b>Clinical values + missingness indicators</span></div></div>''', unsafe_allow_html=True)
-st.info("Research demonstration only. Scores are not calibrated clinical probabilities, diagnoses, or validated six-hour forecasts.")
+<span><b>Up to 120</b>Clinical, missingness and elapsed-time inputs</span></div></div>''', unsafe_allow_html=True)
+st.info("Research prototype, not a clinically validated diagnostic tool. Scores are not calibrated clinical probabilities, diagnoses, or validated six-hour forecasts.")
 
 
 @st.cache_resource
-def cached_model(checkpoint, modified, model_cfg_json, checkpoint_hash, preprocessing_hash):
+def cached_model(checkpoint, modified, model_cfg_json, checkpoint_hash, preprocessing_hash,
+                 representation=MISSINGNESS, architecture=TCN_ARCHITECTURE):
     import json
     return load_model({"checkpoint": Path(checkpoint), "model_cfg": json.loads(model_cfg_json),
-                       "checkpoint_sha256": checkpoint_hash, "preprocessing_sha256": preprocessing_hash})
+                       "checkpoint_sha256": checkpoint_hash, "preprocessing_sha256": preprocessing_hash,
+                       "representation": representation, "architecture": architecture})
 
 
 try:
@@ -77,7 +82,8 @@ with st.sidebar:
     chosen = st.selectbox("Model", choices, format_func=lambda s: s["name"])
     st.caption(chosen["kind"])
     st.metric("Saved study threshold", f"{chosen['threshold']:.6f}")
-    st.caption("40 clinical values + 40 missingness indicators. Threshold fixed from validation, not adjusted on this patient.")
+    input_description = "40 clinical + 40 missingness" + (" + 40 elapsed-time inputs" if chosen.get("representation") == TIME_AWARE else " inputs")
+    st.caption(input_description + ". Threshold fixed from validation, not adjusted on this patient.")
     st.divider()
     st.markdown("**Data handling**\n\nUploads stay in this local process. Patient data and scores are not saved by the app. Clear the upload to remove it from the view.")
     st.divider()
@@ -98,7 +104,7 @@ with upload_tab:
         st.caption("Ready for a patient file. No predictions are shown until a real checkpoint runs.")
     else:
         try:
-            patient = prepare_patient(upload.getvalue())
+            patient = prepare_patient(upload.getvalue(), representation=chosen.get("representation", MISSINGNESS))
         except (ValueError, KeyError, OSError) as exc:
             st.error(str(exc))
         else:
@@ -117,7 +123,8 @@ with upload_tab:
                     path = chosen["checkpoint"]
                     with st.spinner("Running the saved TCN on this patient..."):
                         model = cached_model(str(path), path.stat().st_mtime_ns, json.dumps(chosen["model_cfg"], sort_keys=True),
-                                             chosen.get("checkpoint_sha256"), chosen.get("preprocessing_sha256"))
+                                             chosen.get("checkpoint_sha256"), chosen.get("preprocessing_sha256"),
+                                             chosen.get("representation", MISSINGNESS), chosen.get("architecture", TCN_ARCHITECTURE))
                         output = score_patient(model, patient, chosen["threshold"])
                 except FileNotFoundError:
                     st.error("The selected checkpoint is missing. Restore its matching artifact before running inference.")
@@ -130,6 +137,8 @@ with upload_tab:
                     a.metric("Latest model score", f"{output['Model score'].iloc[-1]:.4f}")
                     b.metric("Peak model score", f"{output['Model score'].max():.4f}")
                     c.metric("Hours above study threshold", int(output['Above study threshold'].sum()))
+                    flag = "Positive model flag" if output['Above study threshold'].iloc[-1] else "Negative model flag"
+                    st.write(f"**Latest classification: {flag}.** This is a thresholded research prediction, not a diagnosis.")
                     chart_columns = ["Model score", "Study threshold"]
                     if "Supplied label" in output:
                         chart_columns.append("Supplied label")
@@ -147,6 +156,10 @@ with upload_tab:
                         "Study threshold": st.column_config.NumberColumn(format="%.4f"),
                         "Observed feature fraction": st.column_config.ProgressColumn("Measurement availability", min_value=0, max_value=1, format="%.2f"),
                     })
+                    try:
+                        render_explanations(model, patient, chosen)
+                    except Exception as exc:
+                        st.warning(f"Explanations could not be generated: {exc}. The model scores above remain available; no substitute explanations were generated.")
 
 with study_tab:
     st.subheader("Aggregate held-out evaluation")
@@ -193,14 +206,29 @@ with study_tab:
                         "**F1-score** — Balances precision and recall at the selected threshold.")
     st.markdown("""**Method.** Training-only saved statistics, patient-level splits, causal dilated convolutions, and original missingness indicators. New candidates are selected using validation AUPRC; their thresholds maximize validation F1.
 
-**Limits.** The displayed test metrics use one selected checkpoint; additional training seeds were assessed on validation data. The 72-row cap excludes later positive labels. The historical weight used uncapped labels; new weighted runs correct this. The historical test split has been used before, so this is not independent external validation. No clinical calibration, onset-specific lead-time validation, or causal SHAP interpretation is established. XGBoost remains unchecked in this environment.""")
+**Limits.** The displayed metrics belong to this specific checkpoint. The historical test split has been used during development and is not fresh external validation. The first-72-row cap excludes later input history. No clinical calibration, causal explanation or diagnostic validation is established. The separately trained future-label tasks are not the hourly classifier shown here.""")
+    directory = chosen.get("study_directory")
+    if directory is not None:
+        seeds_path = directory/"seed_summary.json"
+        horizons_path = directory/"horizon_results.json"
+        if seeds_path.is_file():
+            seeds = json.loads(seeds_path.read_text())
+            st.subheader("Three-seed variability")
+            st.dataframe(pd.DataFrame(seeds["test"]).T.rename(columns={"std_ddof1": "Sample SD"}), width="stretch")
+            st.caption(seeds["limitation"] + ". No statistical significance is claimed.")
+        if horizons_path.is_file():
+            horizons = json.loads(horizons_path.read_text())
+            st.subheader("Separate future-label experiments")
+            st.dataframe(pd.DataFrame([{"Horizon (hours)": r["horizon_hours"], "Eligible test patients": r["cohort"]["test"]["eligible_patients"],
+                                        **{k: r["test"][k] for k in ("auroc", "auprc", "precision", "recall", "f1")}} for r in horizons]), hide_index=True)
+            st.caption("Predicts first positive label within the next 6/12 hours on eligible pre-transition rows. These are separate trained models and cohorts, not the uploaded patient's hourly scores. Labels already precede clinical onset by six hours; the task does not guarantee a 6/12-hour warning.")
 
 with method_tab:
     st.subheader("From clinical measurements to hourly scores")
     st.caption("The implemented research workflow, explained for the project demonstration.")
     st.markdown('''<div class="steps">
     <div class="step"><strong>01 · Prepare</strong>Preserve original missingness, forward-fill earlier measurements, then fill leading gaps with saved training means.</div>
-    <div class="step"><strong>02 · Represent</strong>Combine 40 scaled clinical features with 40 indicators: 1 means originally missing, 0 means observed.</div>
+    <div class="step"><strong>02 · Represent</strong>Combine 40 clinical values and 40 missingness indicators; time-aware models add 40 log elapsed-time features.</div>
     <div class="step"><strong>03 · Predict</strong>Run causal dilated convolutions and compare each hourly score with the saved validation-selected threshold.</div>
     </div>''', unsafe_allow_html=True)
     st.subheader("Study design")
@@ -212,7 +240,7 @@ with method_tab:
         st.markdown("**Patient-level separation.** Patients do not overlap between splits. Preprocessing statistics come only from training data.\n\n"
                     "**Temporal model.** Four 64-channel TCN blocks use dilations of 1, 2, 4 and 8. Causal convolutions use current and earlier inputs.\n\n"
                     "**Study window.** Up to the first 72 available rows are scored. The first recorded row may occur after ICU hour 1.\n\n"
-                    "**Prediction target.** Original hourly sepsis labels are retained. No new six-hour-ahead target is constructed.")
-    st.info("Elapsed-time features are stored in the research data but are not inputs to this model. Temporal attention is a future extension.")
+                    "**Prediction target.** This patient view uses original hourly sepsis labels. Separately trained future-label tasks are reported in Research evaluation and are not substituted for these hourly scores.")
+    st.info("E1 uses 120 inputs including elapsed time. E2 additionally has causal temporal attention. Historical models use 80 inputs. Feature perturbation measures score sensitivity; attention allocates weight across time. Neither establishes clinical causation.")
 
 st.markdown('<div class="footer">Sepsis Research Explorer · Missingness-aware TCN · Local research demonstration</div>', unsafe_allow_html=True)
