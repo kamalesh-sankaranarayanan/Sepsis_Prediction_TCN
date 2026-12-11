@@ -1,0 +1,7 @@
+{
+  "status": "audit_complete_search_incomplete",
+  "protected_artifacts_verified": true,
+  "test_used_for_selection": false,
+  "production_promoted": false,
+  "reason": "CPU-only resource budget; remaining expensive candidate fits intentionally preserved as not run"
+}

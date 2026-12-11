@@ -1,0 +1,22 @@
+{
+  "model": "linear_logistic_SGD",
+  "features": 120,
+  "train_hours": 1039892,
+  "validation_hours": 223640,
+  "threshold": 1.0,
+  "accuracy": 0.5443122876050795,
+  "precision": 0.02459686337105878,
+  "recall": 0.84450313634863,
+  "f1": 0.047801468801973356,
+  "specificity": 0.5401906523246801,
+  "auroc": 0.69912415011259,
+  "auprc": 0.023537769484885746,
+  "tn": 119172,
+  "fp": 101439,
+  "fn": 471,
+  "tp": 2558,
+  "hours": 223640,
+  "positive_hours": 3029,
+  "test_used": false,
+  "selection": "validation maximum F1"
+}

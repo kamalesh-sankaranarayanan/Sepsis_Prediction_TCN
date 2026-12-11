@@ -1,0 +1,24 @@
+{
+  "train_full": {
+    "patients": 28235,
+    "hours": 1085958,
+    "positive_hours": 19530,
+    "prevalence": 0.017984120932853755,
+    "longest": 336
+  },
+  "validation_full": {
+    "patients": 6050,
+    "hours": 234037,
+    "positive_hours": 4183,
+    "prevalence": 0.017873242265111926,
+    "longest": 336
+  },
+  "common_validation": {
+    "patients": 6050,
+    "hours": 223640,
+    "positive_hours": 3029,
+    "prevalence": 0.01354408871400465,
+    "longest": 72
+  },
+  "common_validation_policy": "first72 rows per eligible patient"
+}

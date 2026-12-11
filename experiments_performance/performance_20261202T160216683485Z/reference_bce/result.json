@@ -1,0 +1,48 @@
+{
+  "name": "reference_bce",
+  "config": {
+    "loss": "bce",
+    "weight": 1.0,
+    "alpha": 0.75,
+    "gamma": 2.0,
+    "sampling": "natural",
+    "cap": 72,
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "model_cfg": {
+      "num_channels": [
+        64,
+        64,
+        64,
+        64
+      ],
+      "kernel_size": 3,
+      "dropout": 0.2
+    },
+    "architecture": "causal_tcn_v1",
+    "epochs": 6,
+    "patience": 2,
+    "batch_size": 64
+  },
+  "seed": 42,
+  "validation": {
+    "accuracy": 0.9590681452334109,
+    "precision": 0.09474659256318645,
+    "recall": 0.236381644106966,
+    "f1": 0.13527300207821652,
+    "specificity": 0.9689906668298498,
+    "auroc": 0.8033949835520806,
+    "auprc": 0.06954195778774772,
+    "threshold": 0.04094609618186951,
+    "tn": 213770,
+    "fp": 6841,
+    "fn": 2313,
+    "tp": 716,
+    "hours": 223640,
+    "positive_hours": 3029
+  },
+  "checkpoint": "experiments_performance\\performance_20261202T160216683485Z\\reference_bce\\best.pt",
+  "checkpoint_sha256": "1525d16d9ff7bb10dd4a8490bf12d7e1e3baa5b71f81eb15151f5e15102e7b8a",
+  "source_checkpoint": "experiments_final\\final_20261130T055449279861Z\\bce_attempt1\\best.pt",
+  "reused": true
+}

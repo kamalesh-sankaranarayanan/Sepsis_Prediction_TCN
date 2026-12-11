@@ -1,0 +1,4 @@
+split,patients,positive_patients
+test,6051,440
+train,28235,2052
+val,6050,440

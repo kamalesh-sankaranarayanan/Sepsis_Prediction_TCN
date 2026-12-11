@@ -1,0 +1,19 @@
+{
+  "architecture": "E1 causal time-aware TCN",
+  "loss": "BCE",
+  "optimizer": "Adam lr=0.001 weight_decay=0.0001",
+  "batch_size": 64,
+  "dropout": 0.2,
+  "patient_splits_fixed": true,
+  "validation_policy": "all candidates evaluated on identical first72 validation timestamps",
+  "sequence_lengths": [
+    48,
+    72,
+    96,
+    "full"
+  ],
+  "long_training_epochs": 20,
+  "patience": 3,
+  "test_used_for_selection": false,
+  "device": "cpu"
+}

@@ -1,0 +1,2 @@
+model,features,train_hours,validation_hours,threshold,accuracy,precision,recall,f1,specificity,auroc,auprc,tn,fp,fn,tp,hours,positive_hours,test_used,selection
+linear_logistic_SGD,120,1039892,223640,1.0,0.5443122876050795,0.02459686337105878,0.84450313634863,0.047801468801973356,0.5401906523246801,0.69912415011259,0.023537769484885746,119172,101439,471,2558,223640,3029,False,validation maximum F1

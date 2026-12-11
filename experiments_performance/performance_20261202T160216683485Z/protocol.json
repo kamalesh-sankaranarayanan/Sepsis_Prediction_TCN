@@ -1,0 +1,56 @@
+{
+  "base": {
+    "loss": "bce",
+    "weight": 1.0,
+    "alpha": 0.75,
+    "gamma": 2.0,
+    "sampling": "natural",
+    "cap": 72,
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "model_cfg": {
+      "num_channels": [
+        64,
+        64,
+        64,
+        64
+      ],
+      "kernel_size": 3,
+      "dropout": 0.2
+    },
+    "architecture": "causal_tcn_v1",
+    "epochs": 6,
+    "patience": 2,
+    "batch_size": 64
+  },
+  "seed": 42,
+  "repeat_seeds": [
+    43,
+    44
+  ],
+  "primary_validation_cap": 72,
+  "device": "cpu",
+  "torch": "2.8.0+cpu",
+  "sequence_policy": "Training prefix length varied; common first72 validation inference",
+  "imbalance_weights": [
+    0.125,
+    0.25,
+    0.5,
+    1
+  ],
+  "focal_pairs": [
+    [
+      0.75,
+      2
+    ],
+    [
+      0.75,
+      1
+    ],
+    [
+      0.5,
+      2
+    ]
+  ],
+  "search": "Sequential one-factor validation-only; no test access; no production changes"
+}

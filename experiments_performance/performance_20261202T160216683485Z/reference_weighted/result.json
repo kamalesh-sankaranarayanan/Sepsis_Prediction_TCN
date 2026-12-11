@@ -1,0 +1,48 @@
+{
+  "name": "reference_weighted",
+  "config": {
+    "loss": "weighted_bce",
+    "weight": 1.0,
+    "alpha": 0.75,
+    "gamma": 2.0,
+    "sampling": "natural",
+    "cap": 72,
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "model_cfg": {
+      "num_channels": [
+        64,
+        64,
+        64,
+        64
+      ],
+      "kernel_size": 3,
+      "dropout": 0.2
+    },
+    "architecture": "causal_tcn_v1",
+    "epochs": 6,
+    "patience": 2,
+    "batch_size": 64
+  },
+  "seed": 42,
+  "validation": {
+    "accuracy": 0.9641745662672152,
+    "precision": 0.10155125539740924,
+    "recall": 0.20964014526246286,
+    "f1": 0.13682396035337213,
+    "specificity": 0.9745343613872381,
+    "auroc": 0.8007210567941578,
+    "auprc": 0.06920030113157795,
+    "threshold": 0.7045790553092957,
+    "tn": 214993,
+    "fp": 5618,
+    "fn": 2394,
+    "tp": 635,
+    "hours": 223640,
+    "positive_hours": 3029
+  },
+  "checkpoint": "experiments_performance\\performance_20261202T160216683485Z\\reference_weighted\\best.pt",
+  "checkpoint_sha256": "870ad0a0740f378d5cfc9f6266cf37b23b4bf5770a0e026dc00689483cb37bdb",
+  "source_checkpoint": "experiments_ablations\\e0_e2_20261127T115540010630Z\\E1\\best.pt",
+  "reused": true
+}

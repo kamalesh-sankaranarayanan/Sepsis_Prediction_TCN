@@ -1,0 +1,30 @@
+{
+  "train_full": {
+    "patients": 28235,
+    "hours": 1085958,
+    "positive_hours": 19530,
+    "prevalence": 0.017984120932853755,
+    "longest": 336
+  },
+  "val_full": {
+    "patients": 6050,
+    "hours": 234037,
+    "positive_hours": 4183,
+    "prevalence": 0.017873242265111926,
+    "longest": 336
+  },
+  "train72": {
+    "patients": 28235,
+    "hours": 1039892,
+    "positive_hours": 14275,
+    "prevalence": 0.013727387074811616,
+    "longest": 72
+  },
+  "val72": {
+    "patients": 6050,
+    "hours": 223640,
+    "positive_hours": 3029,
+    "prevalence": 0.01354408871400465,
+    "longest": 72
+  }
+}

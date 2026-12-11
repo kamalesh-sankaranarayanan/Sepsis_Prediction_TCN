@@ -1,0 +1,4 @@
+model,inputs,representation,attention
+E0,80,clinical + missingness,False
+E1,120,clinical + missingness + log elapsed time,False
+E2,120,clinical + missingness + log elapsed time,True

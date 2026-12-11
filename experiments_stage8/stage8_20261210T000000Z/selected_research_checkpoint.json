@@ -1,0 +1,53 @@
+{
+  "freeze_date": "2026-12-10",
+  "candidate": "E1 time-aware TCN, 72 rows, BCE, 20 epochs, patience 3",
+  "selected_seed": 43,
+  "selection_rule": "best individual validation AP among predeclared seeds; descriptive research checkpoint, not a production replacement",
+  "checkpoint": "experiments_stage7\\stage7_20261208T123834990222Z\\long_training_seed43\\best.pt",
+  "checkpoint_sha256": "b0da1b3a57c18e805bb195600ec9920adc1ae707121b4d9ebea268b81c0558aa",
+  "preprocessing": "data\\processed\\preprocessing_config.json",
+  "preprocessing_sha256": "9b9dcdd4f452cc7ea73a82cdb56c3f820530c41bac6e9b19e5c9988b872d3193",
+  "config": {
+    "loss": "bce",
+    "weight": 1.0,
+    "alpha": 0.75,
+    "gamma": 2.0,
+    "sampling": "natural",
+    "cap": 72,
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "model_cfg": {
+      "num_channels": [
+        64,
+        64,
+        64,
+        64
+      ],
+      "kernel_size": 3,
+      "dropout": 0.2
+    },
+    "architecture": "causal_tcn_v1",
+    "epochs": 20,
+    "patience": 3,
+    "batch_size": 64
+  },
+  "validation": {
+    "accuracy": 0.9573555714541226,
+    "precision": 0.09456765512085721,
+    "recall": 0.2505777484318257,
+    "f1": 0.1373134328358209,
+    "specificity": 0.9670596661091242,
+    "auroc": 0.8054297186538053,
+    "auprc": 0.07371171606940298,
+    "threshold": 0.044419366866350174,
+    "tn": 213344,
+    "fp": 7267,
+    "fn": 2270,
+    "tp": 759,
+    "hours": 223640,
+    "positive_hours": 3029
+  },
+  "test_used_for_selection": false,
+  "historical_test_is_untouched": false,
+  "protected_artifacts_verified": 213
+}

@@ -1,0 +1,62 @@
+{
+  "name": "long_training_20ep",
+  "config": {
+    "loss": "bce",
+    "weight": 1.0,
+    "alpha": 0.75,
+    "gamma": 2.0,
+    "sampling": "natural",
+    "cap": 72,
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "model_cfg": {
+      "num_channels": [
+        64,
+        64,
+        64,
+        64
+      ],
+      "kernel_size": 3,
+      "dropout": 0.2
+    },
+    "architecture": "causal_tcn_v1",
+    "epochs": 20,
+    "patience": 3,
+    "batch_size": 64
+  },
+  "seed": 42,
+  "validation": {
+    "accuracy": 0.974503666607047,
+    "precision": 0.12719665271966527,
+    "recall": 0.15054473423572137,
+    "f1": 0.13788932567281523,
+    "specificity": 0.9858166637203041,
+    "auroc": 0.7990082284738544,
+    "auprc": 0.07072434477540979,
+    "threshold": 0.05212567001581192,
+    "tn": 217482,
+    "fp": 3129,
+    "fn": 2573,
+    "tp": 456,
+    "hours": 223640,
+    "positive_hours": 3029
+  },
+  "best_epoch": 12,
+  "checkpoint": "experiments_stage7\\stage7_20261208T123834990222Z\\long_training_20ep\\best.pt",
+  "checkpoint_sha256": "aa8812de8b4df1516b9bc71140b14390bb6e71c39d439fc735fb47dc30e5d8e8",
+  "training_cohort": {
+    "patients": 28235,
+    "hours": 1039892,
+    "positive_hours": 14275,
+    "prevalence": 0.013727387074811616,
+    "longest": 72
+  },
+  "validation_cohort": {
+    "patients": 6050,
+    "hours": 223640,
+    "positive_hours": 3029,
+    "prevalence": 0.01354408871400465,
+    "longest": 72
+  },
+  "reused": false
+}
