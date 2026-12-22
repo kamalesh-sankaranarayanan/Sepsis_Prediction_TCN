@@ -4,6 +4,7 @@ from __future__ import annotations
 import csv
 import io
 import json
+import logging
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -16,6 +17,7 @@ from .study import ROOT, MAX_ROWS, MODEL_CFG, sha256
 from .representation import MISSINGNESS, TIME_AWARE, elapsed_hours, input_metadata, model_inputs
 
 MAX_UPLOAD_BYTES = 2 * 1024 * 1024
+LOGGER = logging.getLogger(__name__)
 
 
 @dataclass
@@ -105,8 +107,11 @@ def prepare_patient(content: bytes, root: Path = ROOT, *,
     stored = np.concatenate([scaled, observed.astype(np.float32),
                              np.log1p(elapsed_hours(observed))], axis=1)
     inputs = model_inputs(stored, representation)
-    return PreparedPatient(inputs, hours[:MAX_ROWS].copy(), observed.mean(axis=1), labels,
-                           total_rows, invalid, int((~observed).sum()))
+    patient = PreparedPatient(inputs, hours[:MAX_ROWS].copy(), observed.mean(axis=1), labels,
+                              total_rows, invalid, int((~observed).sum()))
+    LOGGER.info("patient_prepared rows=%d scored_rows=%d invalid_values=%d missing_values=%d representation=%s",
+                total_rows, len(patient.inputs), invalid, patient.missing_values, representation)
+    return patient
 
 
 def available_models(root: Path = ROOT):
@@ -167,11 +172,15 @@ def load_model(spec, root: Path = ROOT):
         model = TCN(metadata["n_input"], **spec["model_cfg"])
     model.load_state_dict(torch.load(checkpoint, map_location="cpu", weights_only=True))
     model.eval()
+    LOGGER.info("model_loaded checkpoint=%s architecture=%s representation=%s",
+                checkpoint.name, architecture, representation)
     return model
 
 
 @torch.inference_mode()
 def score_patient(model, patient: PreparedPatient, threshold: float):
+    if not np.isfinite(threshold) or not 0 <= threshold <= 1:
+        raise ValueError("Prediction threshold must be finite and between 0 and 1.")
     scores = torch.sigmoid(model(torch.from_numpy(patient.inputs)[None]))[0].numpy()
     if not np.isfinite(scores).all():
         raise ValueError("Inference returned invalid scores.")

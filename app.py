@@ -1,5 +1,8 @@
 """Local research UI. Launch: python -m streamlit run app.py"""
 from pathlib import Path
+import hmac
+import logging
+import os
 
 import pandas as pd
 import streamlit as st
@@ -10,7 +13,30 @@ from src.representation import MISSINGNESS, TIME_AWARE
 from src.models import TCN_ARCHITECTURE
 from src.demo_explanations import render_explanations
 
+logging.basicConfig(level=os.getenv("SEPSIS_LOG_LEVEL", "INFO"),
+                    format="%(asctime)s %(levelname)s %(name)s %(message)s")
+LOGGER = logging.getLogger("sepsis_dashboard")
+
+
+def require_access() -> None:
+    """Password-protect deployments when SEPSIS_APP_PASSWORD is configured."""
+    expected = os.getenv("SEPSIS_APP_PASSWORD")
+    if not expected or st.session_state.get("authenticated"):
+        return
+    st.markdown("### Restricted research dashboard")
+    st.caption("Enter the configured application password to continue.")
+    supplied = st.text_input("Application password", type="password")
+    if st.button("Sign in", type="primary"):
+        if hmac.compare_digest(supplied, expected):
+            st.session_state.authenticated = True
+            LOGGER.info("dashboard_login_success")
+            st.rerun()
+        LOGGER.warning("dashboard_login_failed")
+        st.error("Incorrect password.")
+    st.stop()
+
 st.set_page_config(page_title="Sepsis | Research Explorer", page_icon="◌", layout="wide")
+require_access()
 torch.set_num_threads(4)
 st.markdown("<style>" + (Path(__file__).parent / "assets/dashboard.css").read_text(encoding="utf-8") + "</style>", unsafe_allow_html=True)
 st.markdown('<div class="eyebrow">CLINICAL TIME SERIES · RESEARCH PROTOTYPE</div>', unsafe_allow_html=True)
@@ -90,8 +116,10 @@ with upload_tab:
                                              chosen.get("representation", MISSINGNESS), chosen.get("architecture", TCN_ARCHITECTURE))
                         output = score_patient(model, patient, chosen["threshold"])
                 except FileNotFoundError:
+                    LOGGER.exception("inference_checkpoint_missing")
                     st.error("The selected checkpoint is missing. Restore its matching artifact before running inference.")
                 except Exception:
+                    LOGGER.exception("inference_failed")
                     st.error("Inference failed. Verify the checkpoint and saved preprocessing configuration. No substitute predictions were generated.")
                 else:
                     st.markdown('<div class="section-label">PREDICTION RESULTS</div>', unsafe_allow_html=True)
