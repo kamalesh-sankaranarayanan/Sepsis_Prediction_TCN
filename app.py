@@ -60,7 +60,10 @@ def cached_model(checkpoint, modified, model_cfg_json, checkpoint_hash, preproce
 
 
 try:
-    choices = available_models()
+    # Resolve through the module so integration tests and deployments can replace
+    # the model catalog without bypassing the real inference path.
+    import src.inference as inference_module
+    choices = inference_module.available_models()
 except Exception:
     st.error("Model metadata could not be read. Check that the saved metrics and experiment metadata are present.")
     st.stop()

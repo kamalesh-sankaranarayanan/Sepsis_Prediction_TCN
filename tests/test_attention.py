@@ -9,6 +9,7 @@ from src.inference import load_model, prepare_patient, score_patient
 from src.models import AttentionTCN, TCN, ATTENTION_ARCHITECTURE, build_model
 from src.representation import TIME_AWARE, input_metadata
 from src.study import ROOT, collate, predict, sha256
+from tests.synthetic_data import synthetic_patient_bytes
 
 CFG = {"num_channels": [8, 8], "kernel_size": 3, "dropout": 0.0}
 
@@ -156,7 +157,7 @@ def test_architecture_checkpoint_roundtrip_and_incompatible_rejection(tmp_path):
             "preprocessing_sha256": sha256(ROOT/"data/processed/preprocessing_config.json"),
             "model_cfg": CFG}
     loaded = load_model(spec)
-    patient = prepare_patient((ROOT/"data/raw/training/training_setA/p000005.psv").read_bytes(),
+    patient = prepare_patient(synthetic_patient_bytes(ROOT),
                               representation=TIME_AWARE)
     np.testing.assert_array_equal(score_patient(model, patient, .5)["Model score"],
                                   score_patient(loaded, patient, .5)["Model score"])

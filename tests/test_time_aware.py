@@ -11,6 +11,7 @@ from src.inference import load_model, prepare_patient, read_statistics, score_pa
 from src.models import TCN
 from src.representation import MISSINGNESS, TIME_AWARE, elapsed_hours, input_metadata, model_inputs
 from src.study import ROOT, CachedPatients, collate, sha256
+from tests.synthetic_data import synthetic_patient_bytes
 
 
 def test_elapsed_leading_never_observed_and_patient_reset():
@@ -48,6 +49,7 @@ def test_input_contract_and_corruption_rejection():
 
 
 @pytest.mark.parametrize("split", ["train", "val", "test"])
+@pytest.mark.skipif(not list((ROOT/"data/raw/training").glob("training_set*/*.psv")), reason="requires optional PhysioNet raw dataset")
 def test_real_raw_processed_prefix_and_both_dataset_paths(split, monkeypatch):
     from src import sequence_builder
     manifest = pd.read_csv(ROOT/"data/processed/split_manifest.csv")
@@ -60,7 +62,7 @@ def test_real_raw_processed_prefix_and_both_dataset_paths(split, monkeypatch):
         legacy = prepare_patient(content)
         with np.load(path, allow_pickle=False) as z:
             expected = model_inputs(z["X"][:72], TIME_AWARE)
-            np.testing.assert_array_equal(z["observed"][:72], 1-expected[:, 40:80])
+            np.testing.assert_array_equal(z["observed"][:72].copy(), 1-expected[:, 40:80])
             np.testing.assert_array_equal(prepared.labels, z["y"][:72])
         np.testing.assert_array_equal(prepared.inputs, expected)
         np.testing.assert_array_equal(prepared.inputs[:, :80], legacy.inputs)
@@ -127,7 +129,7 @@ def test_time_aware_checkpoint_roundtrip_and_causal_outputs(tmp_path):
             "checkpoint_sha256": sha256(checkpoint),
             "preprocessing_sha256": sha256(ROOT/"data/processed/preprocessing_config.json")}
     loaded = load_model(spec)
-    content = (ROOT/"data/raw/training/training_setA/p000005.psv").read_bytes()
+    content = synthetic_patient_bytes(ROOT)
     patient = prepare_patient(content, representation=TIME_AWARE)
     with torch.inference_mode():
         expected = torch.sigmoid(model(torch.from_numpy(patient.inputs)[None]))[0].numpy()

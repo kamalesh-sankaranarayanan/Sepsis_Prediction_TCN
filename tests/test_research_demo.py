@@ -12,6 +12,7 @@ from streamlit.testing.v1 import AppTest
 from src.inference import available_models, load_model, prepare_patient, read_statistics, score_patient
 from src.study import ROOT, MODEL_CFG, CachedPatients, best_f1_threshold, collate, metrics, split_paths
 from src.models import TCN
+from tests.synthetic_data import synthetic_patient_bytes
 
 
 @pytest.fixture(scope="module")
@@ -22,10 +23,11 @@ def model():
 
 def patient_bytes(pid="p000005"):
     path = ROOT/"data/raw/training/training_setA"/(pid+".psv")
-    return path.read_bytes()
+    return path.read_bytes() if path.is_file() else synthetic_patient_bytes(ROOT)
 
 
 @pytest.mark.parametrize("pid", ["p000005", "p000006", "p000010", "p000001"])
+@pytest.mark.skipif(not (ROOT/"data/raw/training/training_setA/p000005.psv").is_file(), reason="requires optional PhysioNet raw dataset and processed correspondence")
 def test_matches_processed_and_checkpoint(pid, model):
     raw = patient_bytes(pid)
     prepared = prepare_patient(raw)
@@ -58,6 +60,7 @@ def test_csv_order_and_labels_do_not_change_scores(model):
 def test_future_rows_cannot_change_earlier_predictions(model):
     patient = prepare_patient(patient_bytes())
     before = score_patient(model, patient, .05)["Model score"].to_numpy()
+    patient.inputs = patient.inputs.copy()
     patient.inputs[10:, :40] += 10
     after = score_patient(model, patient, .05)["Model score"].to_numpy()
     np.testing.assert_allclose(before[:10], after[:10], atol=1e-7)

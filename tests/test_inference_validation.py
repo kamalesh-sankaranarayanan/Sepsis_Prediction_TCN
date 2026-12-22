@@ -2,6 +2,7 @@ import pytest
 
 from src.inference import prepare_patient, score_patient
 from src.study import ROOT
+from tests.synthetic_data import synthetic_patient_bytes
 
 
 def test_empty_upload_rejected():
@@ -15,7 +16,7 @@ def test_schema_mismatch_rejected():
 
 
 def test_nonsequential_hours_rejected():
-    source = (ROOT / "data/raw/training/training_setA/p000005.psv").read_bytes()
+    source = synthetic_patient_bytes(ROOT)
     lines = source.decode("utf-8").splitlines()
     columns = lines[0].split("|")
     hour_index = columns.index("ICULOS")
@@ -28,7 +29,7 @@ def test_nonsequential_hours_rejected():
 
 
 def test_invalid_threshold_rejected():
-    patient = prepare_patient((ROOT / "data/raw/training/training_setA/p000005.psv").read_bytes())
+    patient = prepare_patient(synthetic_patient_bytes(ROOT))
 
     class ZeroModel:
         def __call__(self, value):
