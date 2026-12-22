@@ -1,7 +1,16 @@
 """Discover only completed studies and their explicitly identified checkpoints."""
 import json
+from pathlib import Path
 
 from .study import ROOT
+
+
+def resolve_checkpoint(base: Path, value) -> Path:
+    """Resolve stored relative paths written on either Windows or POSIX."""
+    path = Path(value)
+    if not path.is_absolute():
+        path = base / Path(str(value).replace("\\", "/"))
+    return path.resolve()
 
 
 def extension_models(root=ROOT):
@@ -15,7 +24,7 @@ def extension_models(root=ROOT):
         for candidate in lock["candidates"]:
             if candidate["name"] not in {"E1", "E2"}:
                 continue
-            checkpoint = (directory/candidate["checkpoint"]).resolve()
+            checkpoint = resolve_checkpoint(directory, candidate["checkpoint"])
             if directory.resolve() not in checkpoint.parents:
                 raise ValueError("Invalid experiment checkpoint path")
             m = next(row["test"] for row in results if row["name"] == candidate["name"])
@@ -34,7 +43,7 @@ def extension_models(root=ROOT):
         if lock.get("selection_used_test") is not False:
             raise ValueError("Invalid selected-study protocol")
         candidate = lock["selected"]
-        checkpoint = (root/candidate["checkpoint"]).resolve()
+        checkpoint = resolve_checkpoint(root, candidate["checkpoint"])
         if root.resolve() not in checkpoint.parents:
             raise ValueError("Invalid selected checkpoint path")
         reference = directory/"explanations/training_reference.npz"

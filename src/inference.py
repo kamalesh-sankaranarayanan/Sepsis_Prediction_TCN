@@ -15,6 +15,7 @@ import torch
 from .models import TCN, AttentionTCN, TCN_ARCHITECTURE, ATTENTION_ARCHITECTURE
 from .study import ROOT, MAX_ROWS, MODEL_CFG, sha256
 from .representation import MISSINGNESS, TIME_AWARE, elapsed_hours, input_metadata, model_inputs
+from .completion_catalog import resolve_checkpoint
 
 MAX_UPLOAD_BYTES = 2 * 1024 * 1024
 LOGGER = logging.getLogger(__name__)
@@ -131,7 +132,7 @@ def available_models(root: Path = ROOT):
         selection = json.loads(selection_path.read_text())
         if selection.get("selection_used_test") is not False or selection.get("max_rows") != MAX_ROWS or selection.get("n_input") != 80:
             continue
-        checkpoint = (directory/selection["checkpoint"]).resolve()
+        checkpoint = resolve_checkpoint(directory, selection["checkpoint"])
         if directory.resolve() not in checkpoint.parents:
             continue
         result = json.loads((directory/"test_comparison.json").read_text())
