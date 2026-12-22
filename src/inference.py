@@ -82,7 +82,10 @@ def prepare_patient(content: bytes, root: Path = ROOT, *,
     original = frame[names]
     numeric = original.apply(pd.to_numeric, errors="coerce")
     invalid = int((original.notna() & numeric.isna()).to_numpy().sum())
-    values = numeric.to_numpy(dtype=np.float64)
+    # Pandas may expose a read-only view (notably with newer NumPy/Pandas
+    # combinations). Work on an owned buffer before normalising non-finite
+    # values so uploaded input is never mutated through a shared view.
+    values = numeric.to_numpy(dtype=np.float64, copy=True)
     invalid += int(np.isinf(values).sum())
     values[~np.isfinite(values)] = np.nan
     hours = values[:, names.index("ICULOS")]
