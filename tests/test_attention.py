@@ -5,7 +5,7 @@ import torch
 from torch.utils.data import DataLoader
 
 from src.attention import CausalTemporalAttention
-from src.inference import load_model, prepare_patient, score_patient
+from src.inference import load_model, prepare_patient, preprocessing_sha256, score_patient
 from src.models import AttentionTCN, TCN, ATTENTION_ARCHITECTURE, build_model
 from src.representation import TIME_AWARE, input_metadata
 from src.study import ROOT, collate, predict, sha256
@@ -154,7 +154,7 @@ def test_architecture_checkpoint_roundtrip_and_incompatible_rejection(tmp_path):
     torch.save(model.state_dict(), checkpoint)
     spec = {**input_metadata(TIME_AWARE), "architecture": ATTENTION_ARCHITECTURE,
             "checkpoint": checkpoint, "checkpoint_sha256": sha256(checkpoint),
-            "preprocessing_sha256": sha256(ROOT/"data/processed/preprocessing_config.json"),
+            "preprocessing_sha256": preprocessing_sha256(ROOT/"data/processed/preprocessing_config.json"),
             "model_cfg": CFG}
     loaded = load_model(spec)
     patient = prepare_patient(synthetic_patient_bytes(ROOT),

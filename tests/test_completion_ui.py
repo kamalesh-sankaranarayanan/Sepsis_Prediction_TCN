@@ -21,8 +21,10 @@ def test_completed_time_aware_models_run_in_existing_ui(monkeypatch, architectur
     assert not app.exception and not app.error
     assert any(m.label == "Latest model score" for m in app.metric)
     assert any(s.value == "Feature availability and elapsed time" for s in app.subheader)
-    if spec.get("training_reference") is not None:
+    if spec.get("training_reference") is not None and spec["training_reference"].is_file():
         assert any(s.value == "What changes the latest score?" for s in app.subheader)
+    elif spec.get("training_reference") is not None:
+        assert any("sensitivity explanation is unavailable" in c.value for c in app.caption)
     if spec.get("global_importance") is not None:
         assert any(s.value == "Global feature sensitivity" for s in app.subheader)
     if architecture == "causal_attention_tcn_v1":

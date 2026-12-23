@@ -7,7 +7,7 @@ import pandas as pd
 import pytest
 import torch
 
-from src.inference import load_model, prepare_patient, read_statistics, score_patient
+from src.inference import load_model, prepare_patient, preprocessing_sha256, read_statistics, score_patient
 from src.models import TCN
 from src.representation import MISSINGNESS, TIME_AWARE, elapsed_hours, input_metadata, model_inputs
 from src.study import ROOT, CachedPatients, collate, sha256
@@ -127,7 +127,7 @@ def test_time_aware_checkpoint_roundtrip_and_causal_outputs(tmp_path):
     torch.save(model.state_dict(), checkpoint)
     spec = {**input_metadata(TIME_AWARE), "checkpoint": checkpoint, "model_cfg": cfg,
             "checkpoint_sha256": sha256(checkpoint),
-            "preprocessing_sha256": sha256(ROOT/"data/processed/preprocessing_config.json")}
+            "preprocessing_sha256": preprocessing_sha256(ROOT/"data/processed/preprocessing_config.json")}
     loaded = load_model(spec)
     content = synthetic_patient_bytes(ROOT)
     patient = prepare_patient(content, representation=TIME_AWARE)

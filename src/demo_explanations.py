@@ -28,6 +28,8 @@ def render_explanations(model, patient, spec):
         st.subheader("What changes the latest score?")
         st.bar_chart(effects.set_index("Feature"), horizontal=True, color="#087e8b")
         st.caption("Each feature's entire value, missingness and elapsed-time history is replaced with a fixed training patient's history. Positive differences mean the replacement lowered this score. This is a sensitivity check, not SHAP or a causal explanation; donor choice and correlated features matter.")
+    elif reference_path is not None:
+        st.caption("Patient-specific sensitivity explanation is unavailable because the saved training reference artifact is not present.")
     if spec.get("architecture") == ATTENTION_ARCHITECTURE:
         weights = attention_weights(model, patient.inputs)
         st.subheader("Temporal attention: latest prediction")
