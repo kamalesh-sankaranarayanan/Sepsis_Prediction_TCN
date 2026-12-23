@@ -1,6 +1,7 @@
 import pytest
 
-from src.inference import prepare_patient, score_patient
+from src.completion_catalog import extension_models
+from src.inference import prepare_patient, preprocessing_sha256, score_patient
 from src.study import ROOT
 from tests.synthetic_data import synthetic_patient_bytes
 
@@ -38,3 +39,11 @@ def test_invalid_threshold_rejected():
 
     with pytest.raises(ValueError, match="threshold"):
         score_patient(ZeroModel(), patient, 1.5)
+
+
+def test_preprocessing_hash_is_stable_across_line_endings(tmp_path):
+    source = ROOT / "data/processed/preprocessing_config.json"
+    linux_copy = tmp_path / "preprocessing_config.json"
+    linux_copy.write_bytes(source.read_bytes().replace(b"\r\n", b"\n"))
+    expected = next(s for s in extension_models() if s["architecture"] == "causal_tcn_v1")["preprocessing_sha256"]
+    assert preprocessing_sha256(linux_copy) == expected

@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import csv
+import hashlib
 import io
 import json
 import logging
@@ -19,6 +20,12 @@ from .completion_catalog import resolve_checkpoint
 
 MAX_UPLOAD_BYTES = 2 * 1024 * 1024
 LOGGER = logging.getLogger(__name__)
+
+
+def preprocessing_sha256(path: Path) -> str:
+    """Hash preprocessing metadata canonically across Git line-ending modes."""
+    data = path.read_bytes().replace(b"\r\n", b"\n").replace(b"\n", b"\r\n")
+    return hashlib.sha256(data).hexdigest()
 
 
 @dataclass
@@ -156,7 +163,8 @@ def load_model(spec, root: Path = ROOT):
         raise FileNotFoundError("Selected model checkpoint is missing.")
     if spec.get("checkpoint_sha256") and sha256(checkpoint) != spec["checkpoint_sha256"]:
         raise ValueError("Checkpoint integrity check failed.")
-    if spec.get("preprocessing_sha256") and sha256(root/"data/processed/preprocessing_config.json") != spec["preprocessing_sha256"]:
+    if (spec.get("preprocessing_sha256") and
+            preprocessing_sha256(root/"data/processed/preprocessing_config.json") != spec["preprocessing_sha256"]):
         raise ValueError("Preprocessing does not match the selected experiment.")
     representation = spec.get("representation", MISSINGNESS)
     metadata = input_metadata(representation)
