@@ -18,3 +18,13 @@ Deadline 26 December 2026 noon IST. CPU only, eight logical cores, prior six-epo
 - Initial full regression had 6 dashboard failures solely under Streamlit 1.45.1 (repo requires >=1.51); isolated Streamlit 1.51.0 installed in workspace, rerun 81 passed/7 skipped. Original app source unchanged.
 - Reference training running sequentially, first epoch took 80.8 s and second 86.2 s. Maximum remaining reference fit budget approximately 27 minutes; fresh baseline ~15–20 min, final report/bootstrap/historical test evaluation thereafter.
 - Independent bundle clone completed and verified both 13fefe4 and 43a2e7d, `git fsck --no-reflogs` exit 0. Original checkout still clean at 43a2e7d.
+
+## Milestone 14:17 IST
+- Complete regression with workspace Streamlit 1.51.0 and 18 temporary fixture files (9 known raw+processed pairs) passed 89/89 tests, no skips (18.72s). Temporary local copies removed; original dataset untouched. Dataset-dependent test fixtures included read-only preprocessing/score-equivalence checks on existing historical records, no test performance evaluation or model selection.
+- Targeted enhancement tests: 6 passed. Representative E1 feature-sensitivity PNG/PDF/JSON saved from existing training-donor method and fixed validation warning case.
+- Reference screening at epoch 14 best AP .056339, still below E1, predeclared patience/budget continuing. Matched E1 fresh run is queued to start only after reference process completes. Updated aggregate result writer to preserve all completed models when running a single additional candidate. Training source commits 0b3777f for clinical/reference; 3c87bbf for matched baseline if no changes before launch.
+
+## Milestone 14:34 IST
+- Reference-inspired TCN completed all 20 epochs; best epoch 19, AP .05861876, AUROC .79465024, precision .08609633, recall .20831958, F1 .12183819, accuracy .95932749, 539009 params. Fit+validation 3009.91s (~50.17 min), inference 22.68s. Patient sensitivity .37615, specificity .91648, valid warnings 26/262, false alarms/day .06890, median lead 3h (IQR 1.25–4.75), prefix utility .14907. Lower AP than frozen E1.
+- Reference raw/cached/standalone score equivalence checked 12 real validation patients, max input difference 0, score difference 1.04e-7. AP .05861876 vs trapezoidal PR-AUC .05837861.
+- Fresh E1 seed43 baseline automatically started sequentially after reference completed. Next: matched comparator, complete manuscript tables and paired intervals, provenance, validation selection lock, exploratory historical test, final report and commit. Deadline remains 26 Dec noon IST.

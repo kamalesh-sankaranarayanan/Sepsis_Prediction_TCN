@@ -17,3 +17,6 @@
 ## Clinical screening
 - Completed `journal_results/training/clinical/` seed 43, best epoch 8, stopped after epoch 11. AP .07294378 vs frozen E1 seed43 .07371175; F1 .142763 vs .137145, 120961 vs 118401 parameters. 508.14s fit+val, 1.34s validation inference. Smoke and raw/preprocessed inference concordance passed. Derived valid training rows [884913,906390,709721,63214,81411].
 - Reference model running `journal_results/training/reference/`, smoke passed; first epoch 80.8s. Fresh same-environment E1 baseline rerun scheduled after completion.
+
+## Reference screening completed
+`journal_results/training/reference/` best epoch 19 of 20, AP .05861876, AUROC .79465024, F1 .12183819, 539009 params. Fit+validation 3009.91s, inference 22.68s. Validation fixed threshold .11463001. Result lower than E1 AP under same task; reference raw inference concordance passed. Fresh 120-channel E1 baseline run now started, same env/seed/budget.
