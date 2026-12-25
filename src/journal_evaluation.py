@@ -112,7 +112,10 @@ class RankedHours:
 
 def bootstrap(models, resamples, seed):
     rng = np.random.default_rng(seed)
-    size = len(next(iter(models.values()))[1])
+    reference = next(iter(models.values()))[1].patient_id.to_numpy()
+    if not all(np.array_equal(reference, rows.patient_id.to_numpy()) for _, rows in models.values()):
+        raise ValueError('Paired bootstrap requires identical patient IDs and ordering')
+    size = len(reference)
     result = {model: [] for model in models}
     for _ in range(resamples):
         counts = np.bincount(rng.integers(size, size=size), minlength=size)

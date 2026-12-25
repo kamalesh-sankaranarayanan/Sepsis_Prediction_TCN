@@ -1,8 +1,9 @@
 import numpy as np
 import pandas as pd
+import pytest
 from sklearn.metrics import average_precision_score, roc_auc_score, f1_score
 
-from src.journal_evaluation import RankedHours, patient_row, patient_metrics, utility_parts
+from src.journal_evaluation import RankedHours, patient_row, patient_metrics, utility_parts, bootstrap
 
 
 def test_alert_episodes_and_censoring():
@@ -38,3 +39,9 @@ def test_weighted_tied_scores_match_explicit_patient_resampling():
 def test_official_utility_example():
     actual = utility_parts(np.array([0, 0, 0, 0, 1, 1]), np.array([0, 0, 1, 1, 1, 1], bool))
     assert np.isclose(actual[0], 3.388888888888889)
+
+
+def test_paired_bootstrap_rejects_mismatched_patient_order():
+    rows = pd.DataFrame({'patient_id': ['p1', 'p2']})
+    with pytest.raises(ValueError, match='identical patient IDs'):
+        bootstrap({'a': (None, rows), 'b': (None, rows.iloc[::-1])}, 10, 42)

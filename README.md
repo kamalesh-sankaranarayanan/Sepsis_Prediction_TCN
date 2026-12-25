@@ -1,6 +1,32 @@
 # Missingness-Aware TCN: Sepsis Research Demo
 
-A local, working research prototype for hourly SepsisLabel classification using each patient's first 72 available rows. Rows need not start at ICU hour 1. The proposed causal TCN uses 40 imputed/scaled clinical values plus 40 original-missingness indicators. The baseline TCN uses only the 40 clinical values. Neither uses the stored elapsed-time channels or temporal attention.
+A local research prototype for hourly SepsisLabel classification using each patient's first 72 available rows. Rows need not start at ICU hour 1. The current time-aware E1 model uses 40 imputed/scaled clinical values, 40 original-missingness indicators (1=missing) and 40 log elapsed-time inputs. E0 uses 80 clinical + missingness inputs; E2 adds causal attention to E1. Earlier historical clinical-only and missingness-aware models are retained for reproducibility.
+
+## Journal enhancement research
+
+The `journal-enhancements` branch starts from authoritative `harish` commit `13fefe4` and preserves the prior checkpoint and dashboard selection paths. The journal evaluation adds patient-level alert episodes, label-relative warning lead time, official prefix-restricted utility, and 1,000 paired patient-bootstrap intervals. Separate screening candidates extend the 120-channel E1 with five physiological relationships and five validity flags, and adapt the reference paper's three-layer TCN to causal hourly predictions. Existing dashboard functionality is maintained; new research checkpoints can be scored independently with `src.journal_inference`.
+
+- [Journal enhancement report](JOURNAL_ENHANCEMENT_REPORT.md)
+- [Research and evaluation protocol](docs/JOURNAL_PROTOCOL.md)
+- [Manuscript tables and figures](journal_results/manuscript/)
+- [Experiment tracker](EXPERIMENT_TRACKER.md)
+
+Reference training and validation use the fixed 28,235/6,050 patient splits, first-72-row original label target, causal training-only preprocessing, natural class imbalance and validation AP checkpoint selection. Historical test results are exploratory because that split was examined previously. In this repository the historical metric key `auprc` is sklearn average precision (AP).
+
+### Reproduction using the original read-only dataset
+
+Run from this isolated repository in an ML environment with the dependencies in `requirements-demo.txt` (including Streamlit ≥1.51 for the app). Supply the root of an existing data checkout containing `data/processed` and the verified manifest/configuration.
+
+```powershell
+$data = 'D:\Final Year Project\Sepsis_Prediction_TCN'
+python -m src.journal_evaluation --data-root $data --output journal_results/reproduction/validation --resamples 1000
+python -m src.journal_training --data-root $data --output journal_results/reproduction/training --models baseline clinical reference --seed 43 --epochs 20
+python -m src.journal_report --results journal_results/reproduction --resamples 1000
+python -m src.journal_inference patient.psv journal_results/training/clinical --output patient_scores.csv
+python -B -m pytest -q -p no:cacheprovider tests
+```
+
+The original Git checkout is not used as an output directory. Patient predictions and new binary checkpoints are local ignored artifacts under `journal_results/`; aggregate tables and the study protocol are tracked. See `PROJECT_CONTEXT.md` for the current environment and `PROGRESS.md` for recovery status.
 
 ## Launch
 
@@ -58,7 +84,7 @@ Each run records configuration, versions, source and artifact hashes, logs, chec
 
 See `research_report.md` for historical/new result distinctions, `PROJECT_CONTEXT_HANDOFF.md` for audit history and implementation updates, and `UI_PLAN.md` for the implemented UI contract and constraints.
 
-## Latest measured test result
+## Historical measured test result (pre-journal research)
 
 Validation selected corrected weighted BCE at epoch 6, threshold 0.7500504851. All rows below use the same capped test population. Only the final selected new candidate was newly evaluated on test.
 

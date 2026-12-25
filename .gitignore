@@ -28,3 +28,4 @@ journal_results/**/patient_metrics.csv
 !journal_results/validation/patient_metrics.csv
 journal_results/**/*.pt
 journal_results/**/*.tmp
+journal_results/pytest_temp*/
