@@ -21,3 +21,10 @@ venv/
 .idea/
 .DS_Store
 Thumbs.db
+
+# Journal patient-level data and local model recovery artifacts
+journal_results/**/*_patients.csv
+journal_results/**/patient_metrics.csv
+!journal_results/validation/patient_metrics.csv
+journal_results/**/*.pt
+journal_results/**/*.tmp
