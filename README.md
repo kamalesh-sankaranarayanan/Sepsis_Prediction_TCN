@@ -13,6 +13,17 @@ The `journal-enhancements` branch starts from authoritative `harish` commit `13f
 
 Reference training and validation use the fixed 28,235/6,050 patient splits, first-72-row original label target, causal training-only preprocessing, natural class imbalance and validation AP checkpoint selection. Historical test results are exploratory because that split was examined previously. In this repository the historical metric key `auprc` is sklearn average precision (AP).
 
+### Completed journal screening
+
+| Model | Validation AP | Validation F1 | Historical test AP (exploratory) |
+|---|---:|---:|---:|
+| Historical E1 seed 43 | 0.07371 | 0.13714 | 0.06765 |
+| Fresh matched E1 seed 43 | **0.07631** | 0.14039 | 0.06615 |
+| Clinical E1, 130 channels | 0.07294 | **0.14276** | 0.07108 |
+| Reference-inspired TCN | 0.05862 | 0.12184 | 0.06263 |
+
+The validation-locked research recommendation is the fresh E1 checkpoint at epoch 11 (`journal_results/training/baseline/best.pt`), threshold 0.0628713444. AP improvement against historical E1 and the clinical comparison both have paired 95% intervals crossing zero. Reference-inspired validation AP is lower in its paired comparison with the fresh E1. The exploratory clinical historical test AP is higher, but the validation-based selection remains frozen. All 89 regression tests passed with the declared Streamlit 1.51 dependency and temporary real-patient test fixtures.
+
 ### Reproduction using the original read-only dataset
 
 Run from this isolated repository in an ML environment with the dependencies in `requirements-demo.txt` (including Streamlit ≥1.51 for the app). Supply the root of an existing data checkout containing `data/processed` and the verified manifest/configuration.
@@ -25,7 +36,7 @@ python -m src.journal_report --results journal_results/reproduction --resamples 
 python -m src.journal_provenance --results journal_results/reproduction
 python -m src.journal_lock --results journal_results/reproduction --output journal_results/reproduction/selection.json
 python -m src.journal_historical_test --data-root $data --selection-lock journal_results/reproduction/selection.json --output journal_results/reproduction/historical_test --resamples 1000
-python -m src.journal_inference patient.psv journal_results/training/clinical --output patient_scores.csv
+python -m src.journal_inference patient.psv journal_results/training/baseline --output patient_scores.csv
 python -B -m pytest -q -p no:cacheprovider tests
 ```
 

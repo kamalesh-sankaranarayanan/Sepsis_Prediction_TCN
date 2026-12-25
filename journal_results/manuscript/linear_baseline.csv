@@ -1,0 +1,2 @@
+model,evidence,auprc,auroc,precision,recall,f1,accuracy,hours,positive_hours
+Linear logistic SGD,"saved aggregate, no checkpoint",0.023537769484885746,0.69912415011259,0.02459686337105878,0.84450313634863,0.047801468801973356,0.5443122876050795,223640,3029

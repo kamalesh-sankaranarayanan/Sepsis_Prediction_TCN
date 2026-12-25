@@ -1,0 +1,42 @@
+{
+  "recommended": "baseline",
+  "highest_validation_ap": "baseline",
+  "comparison_reference": "baseline",
+  "selection_used_test": false,
+  "historical_test_exploratory": true,
+  "selection_rule": "Prefer highest-AP E1 checkpoint from established configuration; promote new architecture only with higher AP than E1 and paired 95% CI above zero against same-seed matched comparator.",
+  "validation_table_sha256": "77087e4210034d827496b5b907c2530b4e31455ebdac218ba6c3b314ebf79774",
+  "paired_comparisons_sha256": "b8917b2bf2531e998edd4d3bdc75b35705cdbd354da05eb5be4175aa680572e2",
+  "models": {
+    "BCE_20ep_seed43": {
+      "checkpoint": "experiments_stage7/stage7_20261208T123834990222Z/long_training_seed43/best.pt",
+      "threshold": 0.044419366866350174,
+      "checkpoint_sha256": "b0da1b3a57c18e805bb195600ec9920adc1ae707121b4d9ebea268b81c0558aa",
+      "validation_ap": 0.0737117476209334
+    },
+    "BCE_6ep_seed42": {
+      "checkpoint": "experiments_final/final_20261130T055449279861Z/bce_attempt1/best.pt",
+      "threshold": 0.04094609618186951,
+      "checkpoint_sha256": "1525d16d9ff7bb10dd4a8490bf12d7e1e3baa5b71f81eb15151f5e15102e7b8a",
+      "validation_ap": 0.0695419596334541
+    },
+    "baseline": {
+      "directory": "journal_results/training/baseline",
+      "threshold": 0.06287134438753128,
+      "checkpoint_sha256": "72b8001ba2e69ddde418579144790ef64255435046d612b7405eaa7b10bc75b6",
+      "validation_ap": 0.0763130768209095
+    },
+    "clinical": {
+      "directory": "journal_results/training/clinical",
+      "threshold": 0.05211324244737625,
+      "checkpoint_sha256": "eb88a79e7a8a5b25d5070b60d2c7545c6df21af04653fbe5e7fa9cac60ded4c6",
+      "validation_ap": 0.0729437795758026
+    },
+    "reference": {
+      "directory": "journal_results/training/reference",
+      "threshold": 0.11463001370429993,
+      "checkpoint_sha256": "6ba8ee5c67f384a54289d1324002879e5f2be28d4081d0734e99b9465844223c",
+      "validation_ap": 0.0586187597247269
+    }
+  }
+}

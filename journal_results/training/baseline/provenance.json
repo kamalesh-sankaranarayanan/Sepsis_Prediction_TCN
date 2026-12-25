@@ -1,0 +1,77 @@
+{
+  "experiment_id": "journal_baseline_seed43",
+  "status": "complete",
+  "baseline_git_commit": "13fefe4a67dfbefea0096bd7bb216c55b053f9cb",
+  "recorded_git_commit": "6605ee25c2eafec9f8b88d976f8aa35244b17d08",
+  "implementation_git_commit": "3c87bbff18a37060296a767e51d092980b2d59b7",
+  "git_source_sha256": {
+    "src/journal_training.py": "323764a397f0a90031ac2867ed97ded41684677de6f2e13b11e4c48d32bef86b",
+    "src/journal_models.py": "dd2a5303d3477c58cf0edbfd02b4262cb9c51234e3508364c4da8c5e63769e0c",
+    "src/representation.py": "df69e934071a5c8234cf876d26d6bb4d62e71cc4a468d6930053723dbe1b79c5",
+    "src/study.py": "0e6a237253a80c32c43d3636a7da82bb253f59ca383bfff70992f8f5eaf236ec",
+    "src/performance_study.py": "ee7860029ff435df112395b17846e777b06e1071f1a0e1884eefbe5c97bde00b",
+    "src/models.py": "4a6c6ae10d3733e3dcea88ff57cd25be1e3627e4b1b3f2f91da6f59c75912a7a",
+    "src/run_ablations.py": "34a711b1eb176c3791e03b22ee582b5800a44661b890aaf67e4532f007be55b3"
+  },
+  "dataset_hashes": {
+    "data/processed/split_manifest.csv": "64eca4a130c0d1da3e7cc31d9f23fcacc0aef0b9fca7ec2f939f84977cba9b83",
+    "data/processed/preprocessing_config.json": "9b9dcdd4f452cc7ea73a82cdb56c3f820530c41bac6e9b19e5c9988b872d3193"
+  },
+  "files": {
+    "config.json": "da309fc7d80b15d6b3b10682c462b3a73d250ba730cc8b8af901ecc4ffe1f44c",
+    "result.json": "a0ccd3140617d3f3a421e555b0af4bec8c0111f8cff1b7d5d789bb1808897b15",
+    "history.json": "8876edccd5f76d50f5a116ef5d4615d49adf6fab22fa907d7cb18c7af5b4910f",
+    "best.pt": "72b8001ba2e69ddde418579144790ef64255435046d612b7405eaa7b10bc75b6",
+    "validation_predictions.npz": "cc40dfa481d7b18bde5c8711336fd4d1a7a4f57f9345ae4c0cf05407802a69d9",
+    "smoke.json": "4961de2e5c8325658eafdf2f53a4eec2c8c3364f9cd76b2f7c21b1865599fb45"
+  },
+  "target": "Original hourly SepsisLabel, first 72 available rows",
+  "architecture": "four residual TCN blocks, 120 time-aware channels",
+  "train_patients": 28235,
+  "validation_patients": 6050,
+  "train_hours": 1039892,
+  "validation_hours": 223640,
+  "seed": 43,
+  "common_training_config": {
+    "loss": "bce",
+    "weight": 1.0,
+    "alpha": 0.75,
+    "gamma": 2.0,
+    "sampling": "natural",
+    "cap": 72,
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "model_cfg": {
+      "num_channels": [
+        64,
+        64,
+        64,
+        64
+      ],
+      "kernel_size": 3,
+      "dropout": 0.2
+    },
+    "architecture": "causal_tcn_v1",
+    "epochs": 20,
+    "patience": 3,
+    "batch_size": 64
+  },
+  "selection": "maximum validation AP, earliest epoch on ties; fixed maximizing validation F1 threshold",
+  "validation_threshold": 0.06287134438753128,
+  "checkpoint_sha256": "72b8001ba2e69ddde418579144790ef64255435046d612b7405eaa7b10bc75b6",
+  "fit_and_validation_seconds": 567.8550151996315,
+  "inference_seconds": 1.579671200364828,
+  "environment": {
+    "python": "3.10.5",
+    "platform": "Windows-10-10.0.26200-SP0",
+    "cpu": "Intel64 Family 6 Model 140 Stepping 1, GenuineIntel",
+    "logical_cpus": 8,
+    "training_threads": 4,
+    "device": "CPU",
+    "torch": "2.14.1+cpu",
+    "numpy": "2.2.6",
+    "pandas": "2.3.3",
+    "sklearn": "1.6.1"
+  },
+  "notes": "Clinical/reference training began before the workflow commit 0b3777f containing the executed training/model source; baseline was run after the aggregate comparison writer fix. Git blob hashes identify each implementation. Base configuration architecture field is inherited; actual model architecture is identified above."
+}

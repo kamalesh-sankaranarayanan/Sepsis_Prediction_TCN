@@ -1,0 +1,16 @@
+{
+  "manifest_sha256": "64eca4a130c0d1da3e7cc31d9f23fcacc0aef0b9fca7ec2f939f84977cba9b83",
+  "preprocessing_sha256": "9b9dcdd4f452cc7ea73a82cdb56c3f820530c41bac6e9b19e5c9988b872d3193",
+  "patient_counts": {
+    "test": 6051,
+    "train": 28235,
+    "val": 6050
+  },
+  "raw_validation_patients_checked": 12,
+  "max_input_abs_difference": 0.0,
+  "max_score_abs_difference": 4.470348358154297e-08,
+  "sklearn_average_precision": 0.07631307682090951,
+  "trapezoidal_pr_auc": 0.0761188759416461,
+  "no_patient_overlap": true,
+  "test_data_used": false
+}

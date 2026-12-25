@@ -1,0 +1,6 @@
+model,input_channels,backbone,kernel; dilation,dropout,head
+E0,80,4 residual blocks × 64,3; powers of 2,.2,Hourly linear
+E1 / BCE,120,4 residual blocks × 64,3; powers of 2,.2,Hourly linear
+E2,120,E1 + causal temporal attention,3; powers of 2,.2,Hourly linear
+clinical,130,4 residual blocks × 64,3; powers of 2,.2,Hourly linear
+reference,120,"3 conv layers: 128, 256, 512","3; 1, 2, 4",.3,Cumulative max + hourly linear

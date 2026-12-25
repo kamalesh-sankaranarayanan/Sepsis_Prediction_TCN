@@ -1,0 +1,31 @@
+{
+  "suite": "pytest -q -p no:cacheprovider tests",
+  "initial_environment": {
+    "streamlit": "1.45.1",
+    "passed": 75,
+    "failed": 6,
+    "skipped": 7,
+    "failure_reason": "The installed Streamlit version did not satisfy the declared >=1.51 requirement and rejected the width=stretch API."
+  },
+  "declared_dependency_environment": {
+    "streamlit": "1.51.0",
+    "installation": "Workspace-only overlay; original Python environment unchanged",
+    "passed": 82,
+    "skipped": 7,
+    "skip_reason": "Optional raw and processed patient files are excluded from Git and not copied into the independent checkout."
+  },
+  "complete_suite_with_temporary_real_data_fixtures": {
+    "passed": 89,
+    "failed": 0,
+    "skipped": 0,
+    "seconds": 18.72,
+    "temporary_fixture_files": 18,
+    "original_data_modified": false,
+    "temporary_copies_removed": true
+  },
+  "targeted_new_tests": {
+    "passed": 6,
+    "failed": 0
+  },
+  "dashboard_source_changed": false
+}

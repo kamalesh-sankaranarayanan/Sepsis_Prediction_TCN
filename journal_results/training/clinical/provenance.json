@@ -1,0 +1,78 @@
+{
+  "experiment_id": "journal_clinical_seed43",
+  "status": "complete",
+  "baseline_git_commit": "13fefe4a67dfbefea0096bd7bb216c55b053f9cb",
+  "recorded_git_commit": "6605ee25c2eafec9f8b88d976f8aa35244b17d08",
+  "implementation_git_commit": "0b3777f2392bda11fb3c4b05e3468f7628b71606",
+  "git_source_sha256": {
+    "src/journal_training.py": "22a847ee31be4dff1a9fbc9e0c16bc916344e49168b79ffac9820e85f3628ec3",
+    "src/journal_models.py": "dd2a5303d3477c58cf0edbfd02b4262cb9c51234e3508364c4da8c5e63769e0c",
+    "src/representation.py": "df69e934071a5c8234cf876d26d6bb4d62e71cc4a468d6930053723dbe1b79c5",
+    "src/study.py": "0e6a237253a80c32c43d3636a7da82bb253f59ca383bfff70992f8f5eaf236ec",
+    "src/performance_study.py": "ee7860029ff435df112395b17846e777b06e1071f1a0e1884eefbe5c97bde00b",
+    "src/models.py": "4a6c6ae10d3733e3dcea88ff57cd25be1e3627e4b1b3f2f91da6f59c75912a7a",
+    "src/run_ablations.py": "34a711b1eb176c3791e03b22ee582b5800a44661b890aaf67e4532f007be55b3"
+  },
+  "dataset_hashes": {
+    "data/processed/split_manifest.csv": "64eca4a130c0d1da3e7cc31d9f23fcacc0aef0b9fca7ec2f939f84977cba9b83",
+    "data/processed/preprocessing_config.json": "9b9dcdd4f452cc7ea73a82cdb56c3f820530c41bac6e9b19e5c9988b872d3193"
+  },
+  "files": {
+    "config.json": "8da6be2de57df3aca907792c811aca6e51c935289737727e8861013300739118",
+    "result.json": "c5d6d492158168c22ffd1212e5d83923938d38b6a4ae5f8652ee84aadb7d518f",
+    "history.json": "379dab9fc9570e99b4919b779db6ca05fca7b66a9caddcd7528fcf55ea32abd4",
+    "best.pt": "eb88a79e7a8a5b25d5070b60d2c7545c6df21af04653fbe5e7fa9cac60ded4c6",
+    "validation_predictions.npz": "39366444b0d826bef25ff31371f345d2e42b4645059d1e33dd615e0397559609",
+    "smoke.json": "e61b3a29825d10c0d7968cd54df747c87561eb58eddb465572dd631ecb4e929c",
+    "derived_preprocessing.json": "47a2f742c7dc7045373849d9caf31c01b8c44f4ecacb652e348495eb4216c388"
+  },
+  "target": "Original hourly SepsisLabel, first 72 available rows",
+  "architecture": "four residual TCN blocks, 130 derived/time-aware channels",
+  "train_patients": 28235,
+  "validation_patients": 6050,
+  "train_hours": 1039892,
+  "validation_hours": 223640,
+  "seed": 43,
+  "common_training_config": {
+    "loss": "bce",
+    "weight": 1.0,
+    "alpha": 0.75,
+    "gamma": 2.0,
+    "sampling": "natural",
+    "cap": 72,
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "model_cfg": {
+      "num_channels": [
+        64,
+        64,
+        64,
+        64
+      ],
+      "kernel_size": 3,
+      "dropout": 0.2
+    },
+    "architecture": "causal_tcn_v1",
+    "epochs": 20,
+    "patience": 3,
+    "batch_size": 64
+  },
+  "selection": "maximum validation AP, earliest epoch on ties; fixed maximizing validation F1 threshold",
+  "validation_threshold": 0.05211324244737625,
+  "checkpoint_sha256": "eb88a79e7a8a5b25d5070b60d2c7545c6df21af04653fbe5e7fa9cac60ded4c6",
+  "fit_and_validation_seconds": 508.1383229997009,
+  "inference_seconds": 1.338136799633503,
+  "environment": {
+    "python": "3.10.5",
+    "platform": "Windows-10-10.0.26200-SP0",
+    "cpu": "Intel64 Family 6 Model 140 Stepping 1, GenuineIntel",
+    "logical_cpus": 8,
+    "training_threads": 4,
+    "device": "CPU",
+    "torch": "2.14.1+cpu",
+    "numpy": "2.2.6",
+    "pandas": "2.3.3",
+    "sklearn": "1.6.1"
+  },
+  "notes": "Clinical/reference training began before the workflow commit 0b3777f containing the executed training/model source; baseline was run after the aggregate comparison writer fix. Git blob hashes identify each implementation. Base configuration architecture field is inherited; actual model architecture is identified above."
+}

@@ -1,0 +1,11 @@
+model,parameters,best_epoch,epochs_trained,fit_and_validation_seconds,measured_inference_seconds,runtime_environment
+BCE_6ep_seed42,118401,6,6,1220.4502925998531,1.9867054987698796,historical training; current CPU inference
+E0,108161,6,6,1643.3213661001064,1.7865954991430044,historical training; current CPU inference
+E1,118401,6,6,342.49980629980564,1.8888216000050304,historical training; current CPU inference
+E2_restarted,134913,5,6,211.05153100006282,2.686314301565289,historical training; current CPU inference
+BCE_20ep_seed42,118401,12,15,758.1097523015924,1.9986387006938455,historical training; current CPU inference
+BCE_20ep_seed43,118401,8,11,444.8243231009692,1.810517700389028,historical training; current CPU inference
+BCE_20ep_seed44,118401,7,10,404.99378640018404,1.843382898718119,historical training; current CPU inference
+baseline,118401,11,14,567.8550151996315,1.579671200364828,current CPU
+clinical,120961,8,11,508.1383229997009,1.338136799633503,current CPU
+reference,539009,19,20,3009.9124037008733,22.67975359968841,current CPU

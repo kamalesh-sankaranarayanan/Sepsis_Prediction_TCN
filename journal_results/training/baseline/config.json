@@ -1,0 +1,28 @@
+{
+  "seed": 43,
+  "config": {
+    "loss": "bce",
+    "weight": 1.0,
+    "alpha": 0.75,
+    "gamma": 2.0,
+    "sampling": "natural",
+    "cap": 72,
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "model_cfg": {
+      "num_channels": [
+        64,
+        64,
+        64,
+        64
+      ],
+      "kernel_size": 3,
+      "dropout": 0.2
+    },
+    "architecture": "causal_tcn_v1",
+    "epochs": 20,
+    "patience": 3,
+    "batch_size": 64
+  },
+  "candidate": "baseline"
+}
