@@ -6,6 +6,7 @@ from concurrent.futures import ThreadPoolExecutor
 import json
 from pathlib import Path
 import random
+import subprocess
 import time
 
 import numpy as np
@@ -61,6 +62,16 @@ class EnhancedCohort:
 
 def write_json(path, data):
     path.write_text(json.dumps(data, indent=2), encoding='utf-8')
+
+
+def write_comparison(output):
+    completed = []
+    for name in ('baseline','clinical','reference'):
+        result = output/name/'result.json'
+        if result.exists():
+            completed.append(json.loads(result.read_text()))
+    if completed:
+        pd.DataFrame(completed).to_csv(output/'comparison.csv', index=False)
 
 
 def train_candidate(name, model, train, val, cfg, seed, directory):
@@ -151,7 +162,6 @@ def main():
     if (len(train), len(val), train.hours, val.hours) != (28235, 6050, 1039892, 223640):
         raise ValueError('Cohort differs from Stage 7')
     print('Matched cohorts loaded', flush=True)
-    results = []
     for name in args.models:
         directory = args.output/name
         directory.mkdir(exist_ok=True)
@@ -159,8 +169,10 @@ def main():
             result = json.loads((directory/'result.json').read_text())
             if result['config'] != cfg or result['seed'] != args.seed or sha256(directory/'best.pt') != result['checkpoint_sha256']:
                 raise ValueError('Completed experiment mismatch')
-            results.append(result)
             continue
+        if not (directory/'source_context.json').exists():
+            commit = subprocess.check_output(['git','rev-parse','HEAD'], cwd=ROOT, text=True).strip()
+            write_json(directory/'source_context.json', dict(git_commit=commit, training_source_sha256=sha256(Path(__file__))))
         seed_all(args.seed)
         if name == 'clinical':
             stats = fit_clinical_stats(train.items, config)
@@ -184,9 +196,10 @@ def main():
         # Reinitialize after smoke test so no RNG or gradient state affects the matched run.
         seed_all(args.seed)
         model = ReferenceTCN() if name == 'reference' else TCN(130 if name == 'clinical' else 120, **cfg['model_cfg'])
-        results.append(train_candidate(name, model, training, validation, cfg, args.seed, directory))
-        pd.DataFrame(results).to_csv(args.output/'comparison.csv', index=False)
+        train_candidate(name, model, training, validation, cfg, args.seed, directory)
+        write_comparison(args.output)
         del training, validation, model
+    write_comparison(args.output)
 
 
 if __name__ == '__main__':

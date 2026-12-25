@@ -202,6 +202,25 @@ def main():
     ax.invert_yaxis(); ax.grid(axis='x',alpha=.2)
     export(fig,out,'ap_confidence_intervals')
     fig,ax=plt.subplots(figsize=(7,4.5))
+    linear=json.loads((ROOT/'experiments_performance/performance_20261202T160216683485Z/baseline_comparison.json').read_text())
+    values=[linear['auprc'], *point.loc[focus,'auprc'].tolist()]
+    names=['Linear SGD (saved aggregate)', *[LABELS[v] for v in focus]]
+    ax.barh(range(len(names)),values,color=['#A8ABB2', *[COLORS[v] for v in focus]])
+    ax.set(yticks=range(len(names)),yticklabels=names,xlabel='Validation average precision')
+    ax.invert_yaxis();ax.grid(axis='x',alpha=.2)
+    export(fig,out,'ap_comparison')
+    pd.DataFrame([{'model':'Linear logistic SGD','evidence':'saved aggregate, no checkpoint',**{key:linear[key] for key in ('auprc','auroc','precision','recall','f1','accuracy','hours','positive_hours')}}]).to_csv(out/'linear_baseline.csv',index=False)
+    fig,ax=plt.subplots(figsize=(7.5,4.5))
+    effects=paired[paired.metric=='ap'].reset_index(drop=True)
+    for i,row in effects.iterrows():
+        ax.plot([row.lower,row.upper],[i,i],color=COLORS[row.candidate],lw=2)
+        ax.scatter(row.estimate,i,color=COLORS[row.candidate],s=32,zorder=3)
+    ax.axvline(0,ls='--',color='#555555',lw=1)
+    labels=[f'{LABELS[candidate]} − {LABELS[reference]}' for candidate,reference in zip(effects.candidate,effects.reference)]
+    ax.set(yticks=range(len(labels)),yticklabels=labels,xlabel='Paired AP difference (95% patient bootstrap CI)')
+    ax.invert_yaxis();ax.grid(axis='x',alpha=.2)
+    export(fig,out,'paired_ap_confidence_intervals')
+    fig,ax=plt.subplots(figsize=(7,4.5))
     burden = point.loc[focus,'false_alarms_per_patient_day']
     ax.barh(range(len(focus)),burden,color=[COLORS[v] for v in focus])
     ax.set(yticks=range(len(focus)),yticklabels=[LABELS[v] for v in focus],xlabel='False alert episodes per observed patient-day')

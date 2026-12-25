@@ -952,3 +952,9 @@ Store detailed technical explanations in the appropriate Markdown files rather t
 ## 8. Usage-limit contingency
 
 
+
+## Subsequent user steering
+
+> dont waste time searching for anything locally. the harish branch in git has all the files. pull it locally and overwrite the existing file and continue the work
+
+Fetched authoritative remote harish into the independent clone and use that checkout. Kept the pre-existing original D: repository intact, as subsequently confirmed to the user when asked whether the Git repository would be affected. Use only the known D: data path for data not tracked by Git. No pushes or original checkout writes.

@@ -22,6 +22,9 @@ $data = 'D:\Final Year Project\Sepsis_Prediction_TCN'
 python -m src.journal_evaluation --data-root $data --output journal_results/reproduction/validation --resamples 1000
 python -m src.journal_training --data-root $data --output journal_results/reproduction/training --models baseline clinical reference --seed 43 --epochs 20
 python -m src.journal_report --results journal_results/reproduction --resamples 1000
+python -m src.journal_provenance --results journal_results/reproduction
+python -m src.journal_lock --results journal_results/reproduction --output journal_results/reproduction/selection.json
+python -m src.journal_historical_test --data-root $data --selection-lock journal_results/reproduction/selection.json --output journal_results/reproduction/historical_test --resamples 1000
 python -m src.journal_inference patient.psv journal_results/training/clinical --output patient_scores.csv
 python -B -m pytest -q -p no:cacheprovider tests
 ```

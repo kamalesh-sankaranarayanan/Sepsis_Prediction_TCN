@@ -29,3 +29,5 @@ journal_results/**/patient_metrics.csv
 journal_results/**/*.pt
 journal_results/**/*.tmp
 journal_results/pytest_temp*/
+journal_results/regression_tests*.log
+journal_results/reproduction/

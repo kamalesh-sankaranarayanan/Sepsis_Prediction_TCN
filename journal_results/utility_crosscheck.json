@@ -1,0 +1,11 @@
+{
+  "source_url": "https://raw.githubusercontent.com/physionetchallenges/evaluation-2019/master/evaluate_sepsis_score.py",
+  "source_sha256": "26b8b26267ed32e8b7a7a27e45201cfc8c6640e717ba4cdc1f452b32f12b99e5",
+  "seed": 42,
+  "record_lengths": [1, 49],
+  "positive_label_onsets": "Every index from zero through record length, where record length denotes no event",
+  "cases": 1274,
+  "components_compared": ["observed", "official ideal", "no-alert"],
+  "comparison": "numpy.allclose for every component in every case",
+  "passed": true
+}

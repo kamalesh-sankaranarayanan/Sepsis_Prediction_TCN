@@ -17,3 +17,4 @@ Deadline 26 December 2026 noon IST. CPU only, eight logical cores, prior six-epo
 - Processed cache archive verified complete, 40,336 patient files + three metadata files, CRC all clear, 127,867,182 bytes. Bundle verified earlier. No raw data duplicated.
 - Initial full regression had 6 dashboard failures solely under Streamlit 1.45.1 (repo requires >=1.51); isolated Streamlit 1.51.0 installed in workspace, rerun 81 passed/7 skipped. Original app source unchanged.
 - Reference training running sequentially, first epoch took 80.8 s and second 86.2 s. Maximum remaining reference fit budget approximately 27 minutes; fresh baseline ~15–20 min, final report/bootstrap/historical test evaluation thereafter.
+- Independent bundle clone completed and verified both 13fefe4 and 43a2e7d, `git fsck --no-reflogs` exit 0. Original checkout still clean at 43a2e7d.
